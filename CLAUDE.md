@@ -217,7 +217,8 @@ no banco.
   "contexto": { "curso": "..." }
 }
 
-// resposta: em streaming (texto chega aos poucos); ao final, um bloco com
+// resposta: em streaming NDJSON (uma linha JSON por vez; formato em docs/api-admin.md);
+// o texto chega aos poucos e a última linha traz
 {
   "resposta": "...",
   "fontes": [{ "documento": "Edital Vestibular 1/2027", "pagina": 8, "pagina_fim": 9,

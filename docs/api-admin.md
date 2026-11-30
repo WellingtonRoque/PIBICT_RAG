@@ -47,7 +47,7 @@ requisição. O campo só vale com login do ADM do mesmo cliente do assistente (
 404); a interação é gravada com `teste` e fica fora das métricas e da lista de conversas. O papel
 `leitura` não usa essa tela (403), porque ela gasta tokens.
 
-**Streaming do `/perguntar`** (proposta, a confirmar na Etapa 6): `application/x-ndjson`, uma linha
+**Streaming do `/perguntar`** (aprovado em 30/11/2026): `application/x-ndjson`, uma linha
 JSON por vez.
 ```
 {"tipo": "texto", "texto": "A taxa "}

@@ -14,7 +14,7 @@ ao Vestibular usando apenas documentos oficiais, sempre indicando a fonte (docum
 | 1. Ambiente | Concluída (teste real da chave pendente, aguardando a chave da API) |
 | 2. Ingestão e chunking | Concluída |
 | 3. Teste de embeddings | Parte 1 concluída (código e métricas); comparação pausada, retomada na Etapa 5 |
-| 4. Interface ADM com mock | Em andamento |
+| 4. Interface ADM com mock | Concluída (dados fictícios; a API real é a Etapa 7) |
 | 5 a 9 | A fazer |
 
 ## Tecnologias
