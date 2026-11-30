@@ -3,14 +3,16 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { api } from '@/api'
 import { Carregando } from '@/components/Estados'
 import { Layout } from '@/components/Layout'
-import { EmBreve } from '@/telas/EmBreve'
 
 // lazy: o código de cada tela só é baixado quando ela é aberta.
 const Login = lazy(() => import('@/telas/admin/Login'))
 const Painel = lazy(() => import('@/telas/admin/Painel'))
 const Colecoes = lazy(() => import('@/telas/admin/Colecoes'))
+const Conversas = lazy(() => import('@/telas/admin/Conversas'))
 const Relatorios = lazy(() => import('@/telas/admin/Relatorios'))
 const Colecao = lazy(() => import('@/telas/admin/Colecao'))
+const Assistente = lazy(() => import('@/telas/admin/Assistente'))
+const Testar = lazy(() => import('@/telas/admin/Testar'))
 
 /** Sem login, manda para a tela de login e depois volta para a tela pedida. */
 function ExigeLogin({ children }: { children: ReactNode }) {
@@ -31,10 +33,10 @@ export default function App() {
             <Route index element={<Painel />} />
             <Route path="colecoes" element={<Colecoes />} />
             <Route path="colecoes/:id" element={<Colecao />} />
-            <Route path="conversas" element={<EmBreve titulo="Conversas" />} />
+            <Route path="conversas" element={<Conversas />} />
             <Route path="relatorios" element={<Relatorios />} />
-            <Route path="assistente" element={<EmBreve titulo="Assistente" />} />
-            <Route path="testar" element={<EmBreve titulo="Testar" />} />
+            <Route path="assistente" element={<Assistente />} />
+            <Route path="testar" element={<Testar />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
           {/* O chat do usuário final ("/") é da Etapa 8; por enquanto abre o painel. */}

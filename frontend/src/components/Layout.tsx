@@ -15,7 +15,7 @@ const MENU = [
   { para: '/admin/conversas', texto: 'Conversas', icone: MessagesSquare },
   { para: '/admin/relatorios', texto: 'Relatórios', icone: ChartNoAxesColumn },
   { para: '/admin/assistente', texto: 'Assistente', icone: Settings2 },
-  { para: '/admin/testar', texto: 'Testar', icone: FlaskConical },
+  { para: '/admin/testar', texto: 'Testar', icone: FlaskConical, soEdicao: true },
 ]
 
 /** Espaço reservado para a marca da plataforma. */
@@ -69,7 +69,13 @@ export function Layout() {
     (simulador !== null && simulador.papel() !== usuario.papel) ||
     (usuario.papel === 'plataforma' && (usuario.cliente?.id ?? null) !== clienteEscolhido())
   const conteudo = useRef<HTMLElement>(null)
+  const menu = useRef<HTMLElement>(null)
   const primeira = useRef(pathname)
+
+  // No menu horizontal (telas estreitas), deixa o item atual visível.
+  useEffect(() => {
+    menu.current?.querySelector('[aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [pathname, usuario?.papel])
 
   // Ao trocar de tela, leva o foco (e o leitor de tela) para o conteúdo novo.
   useEffect(() => {
@@ -107,9 +113,9 @@ export function Layout() {
             <LogOut aria-hidden />
           </Button>
         </div>
-        <nav aria-label="Menu principal" className="overflow-x-auto px-2 pb-2 lg:px-0">
+        <nav ref={menu} aria-label="Menu principal" className="overflow-x-auto px-2 pb-2 lg:px-0">
           <ul className="flex gap-1 lg:flex-col">
-            {MENU.map(({ para, texto, icone: Icone }) => (
+            {MENU.filter((item) => !item.soEdicao || (usuario && usuario.papel !== 'leitura')).map(({ para, texto, icone: Icone }) => (
               <li key={para} className="p-0.5">
                 <NavLink
                   to={para}
