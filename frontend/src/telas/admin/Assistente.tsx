@@ -10,6 +10,7 @@ import { JanelaChat, type Mensagem } from '@/components/JanelaChat'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { marcarAlteracoes } from '@/lib/alteracoes'
 import { corValida } from '@/lib/cores'
 import { plural } from '@/lib/formatos'
 import { useSessao } from '@/lib/sessao'
@@ -66,12 +67,16 @@ function Formulario({ slug, inicial, colecoes }: Props) {
   const [aviso, setAviso] = useState('')
   const alterado = JSON.stringify(config) !== JSON.stringify(salvo)
 
-  // Fechar ou recarregar a aba com alterações pede confirmação ao navegador.
+  // Avisa o Layout (outra tela, outro cliente, sair) e o navegador (fechar ou recarregar a aba).
   useEffect(() => {
     if (!alterado) return
+    marcarAlteracoes(true)
     const avisar = (e: BeforeUnloadEvent) => e.preventDefault()
     window.addEventListener('beforeunload', avisar)
-    return () => window.removeEventListener('beforeunload', avisar)
+    return () => {
+      marcarAlteracoes(false)
+      window.removeEventListener('beforeunload', avisar)
+    }
   }, [alterado])
 
   function mudar(parte: Partial<ConfigAssistente>) {

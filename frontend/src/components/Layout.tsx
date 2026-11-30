@@ -2,6 +2,7 @@ import { BookOpen, ChartNoAxesColumn, FlaskConical, LayoutDashboard, LogOut, Mes
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { api, clienteEscolhido, escolherCliente, simulador, usandoMock, type Papel } from '@/api'
+import { useAvisoSaida } from '@/components/AvisoSaida'
 import { Selecao } from '@/components/Campo'
 import { Carregando, Erro, Vazio } from '@/components/Estados'
 import { Button } from '@/components/ui/button'
@@ -71,6 +72,7 @@ export function Layout() {
   const conteudo = useRef<HTMLElement>(null)
   const menu = useRef<HTMLElement>(null)
   const primeira = useRef(pathname)
+  const { proteger, aviso } = useAvisoSaida()
 
   // No menu horizontal (telas estreitas), deixa o item atual visível.
   useEffect(() => {
@@ -109,7 +111,7 @@ export function Layout() {
       <div className="flex flex-col lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:px-3 lg:py-5">
         <div className="flex items-center justify-between px-4 py-2 lg:px-2.5 lg:pb-6">
           <Marca />
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={sair} aria-label="Sair">
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => proteger(sair)} aria-label="Sair">
             <LogOut aria-hidden />
           </Button>
         </div>
@@ -137,7 +139,7 @@ export function Layout() {
         <div className="mt-auto hidden border-t px-2.5 pt-3 text-sm lg:block">
           <p className="truncate font-semibold">{usuario?.nome ?? '…'}</p>
           <p className="truncate text-xs text-muted-foreground">{usuario && `${NOME_PAPEL[usuario.papel]} · ${usuario.cliente?.nome ?? 'nenhum cliente'}`}</p>
-          <Button variant="ghost" size="sm" className="mt-2 -ml-2" onClick={sair}>
+          <Button variant="ghost" size="sm" className="mt-2 -ml-2" onClick={() => proteger(sair)}>
             <LogOut aria-hidden /> Sair
           </Button>
         </div>
@@ -158,8 +160,11 @@ export function Layout() {
                 className="max-w-60"
                 value={clienteEscolhido() ?? ''}
                 onChange={(e) => {
-                  escolherCliente(e.target.value)
-                  aoTrocar()
+                  const id = e.target.value
+                  proteger(() => {
+                    escolherCliente(id)
+                    aoTrocar()
+                  })
                 }}
               >
                 {sessao.clientes.map((c) => (
@@ -175,8 +180,11 @@ export function Layout() {
                 aria-label="Papel de teste"
                 value={simulador.papel()}
                 onChange={(e) => {
-                  simulador?.mudar(e.target.value as Papel)
-                  aoTrocar()
+                  const papel = e.target.value as Papel
+                  proteger(() => {
+                    simulador?.mudar(papel)
+                    aoTrocar()
+                  })
                 }}
               >
                 {Object.entries(NOME_PAPEL).map(([papel, nome]) => (
@@ -203,6 +211,7 @@ export function Layout() {
           </SessaoContexto>
         )}
       </main>
+      {aviso}
     </div>
   )
 }

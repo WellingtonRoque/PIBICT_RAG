@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
+import { createBrowserRouter, createRoutesFromElements, Navigate, Outlet, Route, RouterProvider, useLocation } from 'react-router'
 import { api } from '@/api'
 import { Carregando } from '@/components/Estados'
 import { Layout } from '@/components/Layout'
@@ -23,26 +23,27 @@ function ExigeLogin({ children }: { children: ReactNode }) {
   return children
 }
 
+// O roteador "de dados" é o que permite bloquear a saída de uma tela (useBlocker, no AvisoSaida).
+const roteador = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<Suspense fallback={<Carregando />}><Outlet /></Suspense>}>
+      <Route path="/admin/login" element={<Login />} />
+      <Route path="/admin" element={<ExigeLogin><Layout /></ExigeLogin>}>
+        <Route index element={<Painel />} />
+        <Route path="colecoes" element={<Colecoes />} />
+        <Route path="colecoes/:id" element={<Colecao />} />
+        <Route path="conversas" element={<Conversas />} />
+        <Route path="relatorios" element={<Relatorios />} />
+        <Route path="assistente" element={<Assistente />} />
+        <Route path="testar" element={<Testar />} />
+        <Route path="*" element={<Navigate to="/admin" replace />} />
+      </Route>
+      {/* O chat do usuário final ("/") é da Etapa 8; por enquanto abre o painel. */}
+      <Route path="*" element={<Navigate to="/admin" replace />} />
+    </Route>,
+  ),
+)
+
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Suspense fallback={<Carregando />}>
-        <Routes>
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<ExigeLogin><Layout /></ExigeLogin>}>
-            <Route index element={<Painel />} />
-            <Route path="colecoes" element={<Colecoes />} />
-            <Route path="colecoes/:id" element={<Colecao />} />
-            <Route path="conversas" element={<Conversas />} />
-            <Route path="relatorios" element={<Relatorios />} />
-            <Route path="assistente" element={<Assistente />} />
-            <Route path="testar" element={<Testar />} />
-            <Route path="*" element={<Navigate to="/admin" replace />} />
-          </Route>
-          {/* O chat do usuário final ("/") é da Etapa 8; por enquanto abre o painel. */}
-          <Route path="*" element={<Navigate to="/admin" replace />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
-  )
+  return <RouterProvider router={roteador} />
 }
