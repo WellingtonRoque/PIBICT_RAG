@@ -44,7 +44,17 @@ navegador. A única exceção é o papel `plataforma` (ver "Papéis").
 
 A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`, com `"teste": true` a mais na
 requisição. O campo só vale com login do ADM do mesmo cliente do assistente (sem isso, 401 ou
-404); a interação é gravada com `teste` e fica fora das métricas e da lista de conversas.
+404); a interação é gravada com `teste` e fica fora das métricas e da lista de conversas. O papel
+`leitura` não usa essa tela (403), porque ela gasta tokens.
+
+**Streaming do `/perguntar`** (proposta, a confirmar na Etapa 6): `application/x-ndjson`, uma linha
+JSON por vez.
+```
+{"tipo": "texto", "texto": "A taxa "}
+{"tipo": "fim", "resposta": "...", "fontes": [], "encontrou": true, "id_interacao": "...", "sessao": "...", "tempo_ms": 0}
+{"tipo": "erro", "erro": {"codigo": "...", "mensagem": "..."}}
+```
+`fim` ou `erro` é sempre a última linha.
 
 **Lista paginada** (sempre este formato):
 ```json
@@ -99,8 +109,9 @@ O CSV é montado pelo painel a partir dessas rotas (sem rota nova).
 `GET /api/admin/colecoes`
 ```json
 [ { "id": "...", "nome": "vestibular-2027-1", "tipo": "mutavel|estavel", "documentos": 7,
-    "trechos": 86, "atualizada_em": "...", "status": "..." } ]
+    "trechos": 86, "atualizada_em": "...", "status": "...", "ingestao_id": null } ]
 ```
+`ingestao_id` é a indexação em andamento (para o painel retomar o progresso) ou `null`.
 `POST /api/admin/colecoes` recebe `{ "nome": "...", "tipo": "mutavel|estavel" }` e devolve a
 coleção criada.
 
@@ -148,6 +159,8 @@ Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `no
 ```json
 "cores": { "primaria": "#0b5d66", "destaque": "#ffe27a" }
 ```
+O `GET` e o `PUT` levam só esses seis campos, e o `PUT` preserva os demais (ex.: `regras_prompt`).
+Coleção de outro cliente no `PUT`: 422. A cor do texto sobre cada cor é calculada pela interface.
 
 ## Convenções (aprovadas em 30/11/2026)
 
@@ -158,7 +171,8 @@ Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `no
 - `status` de coleção e de ingestão usa os mesmos quatro valores dos documentos.
 - O detalhe da conversa repete os campos da lista e acrescenta `resposta` e `fontes`.
 - Na conversa, `tokens` = entrada + saída.
-- O painel calcula, sem rota nova: variação (dois `resumo`, um por período), custo por pergunta
+- O painel calcula, sem rota nova: variação (um `resumo` dos dias completos
+  do período e outro do período anterior de mesmo tamanho; hoje fica de fora), custo por pergunta
   (`custo_brl` ÷ `perguntas`) e o filtro "Sem resposta" (`relatorios/perguntas` com `filtro`).
 
 ## Lacunas resolvidas (30/11/2026)

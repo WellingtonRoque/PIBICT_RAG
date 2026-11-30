@@ -255,7 +255,7 @@ Papéis de acesso:
 |---|---|---|---|
 | Plataforma | todos, um por vez (seletor no topo) | vê | sim |
 | Admin do cliente | só o próprio | não vê (vê o uso) | sim |
-| Leitura | só o próprio | não vê (vê o uso) | não |
+| Leitura | só o próprio | não vê (vê o uso) | não (nem usa a tela Testar) |
 
 Regras:
 - O servidor garante os papéis (custo `null`, 403 ao editar); esconder botões na tela é só
