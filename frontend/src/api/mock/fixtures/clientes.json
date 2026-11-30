@@ -1,0 +1,12 @@
+[
+ {
+  "id": "cli-1",
+  "nome": "Vestibular Exemplo",
+  "slug": "vestibular-exemplo"
+ },
+ {
+  "id": "cli-2",
+  "nome": "Escola de Idiomas Exemplo",
+  "slug": "escola-idiomas-exemplo"
+ }
+]

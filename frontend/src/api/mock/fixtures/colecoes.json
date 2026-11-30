@@ -1,0 +1,26 @@
+[
+ {
+  "id": "col-1",
+  "cliente_id": "cli-1",
+  "nome": "vestibular-2027-1",
+  "tipo": "mutavel",
+  "atualizada_em": "2026-11-26T16:40:00-03:00",
+  "status": "indexado"
+ },
+ {
+  "id": "col-2",
+  "cliente_id": "cli-1",
+  "nome": "institucional",
+  "tipo": "estavel",
+  "atualizada_em": null,
+  "status": "pendente"
+ },
+ {
+  "id": "col-3",
+  "cliente_id": "cli-2",
+  "nome": "cursos-2027",
+  "tipo": "mutavel",
+  "atualizada_em": "2026-11-10T09:15:00-03:00",
+  "status": "indexado"
+ }
+]

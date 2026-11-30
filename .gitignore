@@ -13,7 +13,7 @@ __pycache__/
 # (os PDFs de data/raw/ SÃO versionados, para o experimento ser reproduzível)
 data/processed/
 
-# Frontend (Etapa 7): dependências e build, que são recriáveis
+# Frontend: dependências e build, que são recriáveis
 node_modules/
 frontend/dist/
 

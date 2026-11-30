@@ -1,0 +1,20 @@
+[
+ {
+  "papel": "plataforma",
+  "cliente_id": null,
+  "nome": "Pessoa da Plataforma",
+  "email": "plataforma@exemplo.com"
+ },
+ {
+  "papel": "admin",
+  "cliente_id": "cli-1",
+  "nome": "Pessoa Administradora",
+  "email": "admin@exemplo.com"
+ },
+ {
+  "papel": "leitura",
+  "cliente_id": "cli-1",
+  "nome": "Pessoa de Consulta",
+  "email": "leitura@exemplo.com"
+ }
+]
