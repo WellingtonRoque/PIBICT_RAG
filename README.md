@@ -26,6 +26,8 @@ As bibliotecas entram no `requirements.txt` à medida que cada etapa começa.
 - Windows com Python 3.12 e Git
 - Projeto no Supabase com a extensão `vector` ativada
 - Chave da API do Claude (opcional por enquanto: sem ela, o teste do Claude é pulado)
+- No Windows, **Visual C++ Redistributable x64**, exigido pelo torch (embeddings). Sem ele,
+  o torch falha ao carregar com `WinError 126` em `shm.dll`
 
 ## Instalação
 
