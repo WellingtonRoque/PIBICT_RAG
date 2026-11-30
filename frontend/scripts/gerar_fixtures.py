@@ -53,7 +53,7 @@ MODELOS = [
      "Não é permitido usar calculadora, celular nem smartwatch durante a prova. Os equipamentos eletrônicos devem ficar totalmente desligados até a saída do prédio.",
      [(MANUAL, "Equipamentos eletrônicos deverão permanecer totalmente desligados até a saída do prédio.")]),
     ("questoes", 6, .94,
-     ["Quantas questões tem a prova?", "Como é a prova da Fatec?", "Quantas questões de matemática caem?"],
+     ["Quantas questões tem a prova?", "Como é a prova?", "Quantas questões de matemática caem?"],
      "O Exame tem uma redação e 60 questões objetivas com 5 alternativas cada. São 8 de Português, 8 de Matemática, 30 de Física, Química, Biologia, História, Geografia e Inglês (5 de cada), 5 de Raciocínio lógico e 9 multidisciplinares.",
      [(MANUAL, "O Exame é composto por uma redação e 60 questões objetivas com 5 alternativas cada.")]),
     ("redacao", 5, .9,
@@ -73,12 +73,12 @@ MODELOS = [
      "A nota final da prova é composta por 80% da parte objetiva e 20% da redação. Depois é aplicada a pontuação acrescida, quando houver direito.",
      [(MANUAL, "A nota final da prova é composta por 80% da parte objetiva e 20% da redação.")]),
     ("opcoes", 4, .9,
-     ["Posso escolher segunda opção de curso?", "A segunda opção pode ser em outra Fatec?", "Como funciona a 2ª opção?"],
-     "Sim. Na inscrição você escolhe uma 1ª e uma 2ª opção, e a 2ª pode ser de qualquer Fatec e período. A convocação pela 2ª opção só ocorre depois de chamados todos os aptos em 1ª opção.",
+     ["Posso escolher segunda opção de curso?", "A segunda opção pode ser em outra unidade?", "Como funciona a 2ª opção?"],
+     "Sim. Na inscrição você escolhe uma 1ª e uma 2ª opção, e a 2ª pode ser de qualquer unidade e período. A convocação pela 2ª opção só ocorre depois de chamados todos os aptos em 1ª opção.",
      [(MANUAL, "A convocação pela 2ª opção ocorre somente depois de chamados todos os candidatos aptos em 1ª opção.")]),
     ("inscricoes", 3, .9,
      ["Posso fazer mais de uma inscrição?", "Quantas inscrições posso fazer?"],
-     "É possível fazer até 3 inscrições, para outros cursos, períodos ou Fatecs. Cada inscrição adicional exige novo pagamento da taxa, quando devido.",
+     "É possível fazer até 3 inscrições, para outros cursos, períodos ou unidades. Cada inscrição adicional exige novo pagamento da taxa, quando devido.",
      [(MANUAL, "É possível realizar até 3 inscrições para concorrer a vagas em outros cursos, períodos ou Fatecs.")]),
     ("prazo-inscricao", 6, .9,
      ["Até quando vão as inscrições?", "As inscrições foram prorrogadas?", "Qual o último dia para me inscrever?"],
@@ -119,7 +119,7 @@ MODELOS = [
     # Sem resposta nos documentos da coleção.
     ("sr-corte", 4, .15, ["Qual foi a nota de corte do ano passado?", "Qual a nota mínima para passar em ADS?"], SEM_RESPOSTA, []),
     ("sr-onibus", 2, .1, ["Tem ônibus até o local da prova?", "Tem estacionamento no local da prova?"], SEM_RESPOSTA, []),
-    ("sr-estagio", 2, .2, ["A Fatec oferece bolsa ou estágio?", "Tem auxílio moradia para alunos?"], SEM_RESPOSTA, []),
+    ("sr-estagio", 2, .2, ["A faculdade oferece bolsa ou estágio?", "Tem auxílio moradia para alunos?"], SEM_RESPOSTA, []),
     ("sr-ead", 2, .1, ["Os cursos EaD têm aula gravada?", "Posso trancar o curso no primeiro semestre?"], SEM_RESPOSTA, []),
     ("sr-senha", 1, .1, ["Esqueci minha senha, meu CPF é [CPF], pode ver?", "Vocês podem me ligar no [TELEFONE]?"], SEM_RESPOSTA, []),
 ]
@@ -241,21 +241,21 @@ def gravar_contas():
     gravar("colecoes.json", [
         {"id": "col-1", "cliente_id": "cli-1", "nome": COLECAO, "tipo": "mutavel",
          "atualizada_em": "2026-11-26T16:40:00-03:00", "status": "indexado"},
-        {"id": "col-2", "cliente_id": "cli-1", "nome": "fatec-indaiatuba-institucional", "tipo": "estavel",
+        {"id": "col-2", "cliente_id": "cli-1", "nome": "institucional", "tipo": "estavel",
          "atualizada_em": None, "status": "pendente"},
         {"id": "col-3", "cliente_id": "cli-2", "nome": "cursos-2027", "tipo": "mutavel",
          "atualizada_em": "2026-11-10T09:15:00-03:00", "status": "indexado"}])
     gravar("clientes.json", [
-        {"id": "cli-1", "nome": "Vestibular Fatec Indaiatuba", "slug": "vestibular-fatec-indaiatuba"},
+        {"id": "cli-1", "nome": "Vestibular Exemplo", "slug": "vestibular-exemplo"},
         {"id": "cli-2", "nome": "Escola de Idiomas Exemplo", "slug": "escola-idiomas-exemplo"}])
     gravar("assistentes.json", [
-        {"slug": "vestibular-fatec-indaiatuba", "cliente_id": "cli-1", "config": {
+        {"slug": "vestibular-exemplo", "cliente_id": "cli-1", "config": {
             "nome": "Assistente do Vestibular",
             "boas_vindas": "Olá! Respondo dúvidas sobre o Vestibular com base nos documentos oficiais.",
             "perguntas_sugeridas": ["Que dia é a prova?", "Qual o valor da taxa de inscrição?", "Quais documentos preciso para a matrícula?"],
             "sem_resposta": SEM_RESPOSTA,
             "cores": {"primaria": "#0b5d66", "destaque": "#ffe27a"},
-            "colecoes": [COLECAO, "fatec-indaiatuba-institucional"]}},
+            "colecoes": [COLECAO, "institucional"]}},
         {"slug": "escola-idiomas-exemplo", "cliente_id": "cli-2", "config": {
             "nome": "Assistente da Escola",
             "boas_vindas": "Oi! Pergunte sobre turmas, valores e regras da escola.",

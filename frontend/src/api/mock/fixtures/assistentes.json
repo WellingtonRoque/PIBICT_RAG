@@ -1,6 +1,6 @@
 [
  {
-  "slug": "vestibular-fatec-indaiatuba",
+  "slug": "vestibular-exemplo",
   "cliente_id": "cli-1",
   "config": {
    "nome": "Assistente do Vestibular",
@@ -17,7 +17,7 @@
    },
    "colecoes": [
     "vestibular-2027-1",
-    "fatec-indaiatuba-institucional"
+    "institucional"
    ]
   }
  },
