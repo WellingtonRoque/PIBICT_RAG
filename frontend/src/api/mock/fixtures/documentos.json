@@ -1,0 +1,122 @@
+[
+ {
+  "id": "doc-1",
+  "colecao_id": "col-1",
+  "titulo": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+  "arquivo": "manual-candidato-2027-1.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 16,
+  "trechos": 11,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-2",
+  "colecao_id": "col-1",
+  "titulo": "Portaria CEETEPS-Presidência nº 5304, de 25 de agosto de 2026 - Normas operacionais do Processo Seletivo Vestibular do 1º semestre de 2027",
+  "arquivo": "portaria-5304-2026-normas.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5304-2026.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 58,
+  "trechos": 53,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-3",
+  "colecao_id": "col-1",
+  "titulo": "Portaria CEETEPS-Presidência nº 5284, de 17 de agosto de 2026 - Isenção ou redução da taxa de inscrição do Vestibular do 1º semestre de 2027",
+  "arquivo": "portaria-5284-2026-isencao.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5284-2026.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 15,
+  "trechos": 15,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-4",
+  "colecao_id": "col-1",
+  "titulo": "Retificação da Portaria CEETEPS-Presidência nº 5284, de 17 de agosto de 2026 (DOE de 24 de agosto de 2026)",
+  "arquivo": "portaria-5284-2026-retificacao.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5284-2026-retificacao.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 1,
+  "trechos": 1,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-5",
+  "colecao_id": "col-1",
+  "titulo": "Portaria CEETEPS-Presidência nº 5541, de 28 de outubro de 2026 - Prorroga o período de inscrições do Vestibular do 1º semestre de 2027",
+  "arquivo": "portaria-5541-2026-prorrogacao-inscricoes.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5541-2026.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 1,
+  "trechos": 1,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-6",
+  "colecao_id": "col-1",
+  "titulo": "Portaria CEETEPS-Presidência nº 5542, de 28 de outubro de 2026 - Reabre o prazo de atendimento diferenciado e reserva de vagas para pessoas com deficiência no Vestibular do 1º semestre de 2027",
+  "arquivo": "portaria-5542-2026-pcd-atendimento.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5542-2026.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 3,
+  "trechos": 4,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-7",
+  "colecao_id": "col-1",
+  "titulo": "Portaria CEETEPS-Presidência nº 5579, de 13 de novembro de 2026 - Prorroga o prazo de pagamento da taxa de inscrição do Vestibular do 1º semestre de 2027",
+  "arquivo": "portaria-5579-2026-prorrogacao-taxa.pdf",
+  "fonte_url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5579-2026.pdf",
+  "baixado_em": "2026-11-26",
+  "paginas": 1,
+  "trechos": 1,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-c2-1",
+  "colecao_id": "col-3",
+  "titulo": "Guia do Aluno 2027 (fictício)",
+  "arquivo": "documento-1.pdf",
+  "fonte_url": "https://example.com/escola/documento-1.pdf",
+  "baixado_em": "2026-11-10",
+  "paginas": 3,
+  "trechos": 3,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-c2-2",
+  "colecao_id": "col-3",
+  "titulo": "Tabela de Valores 2027 (fictícia)",
+  "arquivo": "documento-2.pdf",
+  "fonte_url": "https://example.com/escola/documento-2.pdf",
+  "baixado_em": "2026-11-10",
+  "paginas": 2,
+  "trechos": 2,
+  "status": "indexado",
+  "erro": null
+ },
+ {
+  "id": "doc-c2-3",
+  "colecao_id": "col-3",
+  "titulo": "Regulamento da Biblioteca (fictício)",
+  "arquivo": "documento-3.pdf",
+  "fonte_url": "https://example.com/escola/documento-3.pdf",
+  "baixado_em": "2026-11-10",
+  "paginas": 1,
+  "trechos": 1,
+  "status": "indexado",
+  "erro": null
+ }
+]

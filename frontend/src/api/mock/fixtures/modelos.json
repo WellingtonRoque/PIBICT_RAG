@@ -1,0 +1,430 @@
+[
+ {
+  "id": "taxa",
+  "resposta": "A taxa de inscrição é de R$ 90,00 e deve ser paga dentro do período previsto para as inscrições.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 6,
+    "pagina_fim": 7,
+    "trecho": "A taxa de inscrição é de R$ 90,00 e deve ser paga dentro do período previsto para as inscrições.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=6"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "isencao",
+  "resposta": "O resultado fica na Área do Candidato a partir de 09/10/2026. Com a isenção deferida, não é emitido boleto. Com a redução deferida, a taxa é de R$ 45,00. Se o pedido for indeferido, o valor é de R$ 90,00.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 6,
+    "pagina_fim": 7,
+    "trecho": "Redução deferida: o valor da taxa será de R$ 45,00.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=6"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "data-prova",
+  "resposta": "O Exame será em 13 de dezembro de 2026 (domingo), às 13h. Os portões abrem às 12h e fecham às 13h, impreterivelmente.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 8,
+    "pagina_fim": 10,
+    "trecho": "13 de dezembro de 2026 (domingo), às 13h. Os portões serão abertos às 12h e fechados às 13h, impreterivelmente.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=8"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "local",
+  "resposta": "O local do Exame fica disponível na Área do Candidato a partir das 15h de 09/12/2026. A consulta é de responsabilidade do candidato: não há convocação por Correios nem por e-mail.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 8,
+    "pagina_fim": 10,
+    "trecho": "O local do Exame estará disponível na Área do Candidato a partir das 15h de 09/12/2026.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=8"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "levar",
+  "resposta": "Leve caneta esferográfica preta ou azul, lápis preto nº 2, borracha e um documento de identidade original aceito pela Portaria. A CNH está entre os documentos aceitos no Exame.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 8,
+    "pagina_fim": 10,
+    "trecho": "Caneta esferográfica de tinta preta ou azul. • Lápis preto nº 2 e borracha. • Documento de identidade original aceito pela Portaria.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=8"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "celular",
+  "resposta": "Não é permitido usar calculadora, celular nem smartwatch durante a prova. Os equipamentos eletrônicos devem ficar totalmente desligados até a saída do prédio.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 8,
+    "pagina_fim": 10,
+    "trecho": "Equipamentos eletrônicos deverão permanecer totalmente desligados até a saída do prédio.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=8"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "questoes",
+  "resposta": "O Exame tem uma redação e 60 questões objetivas com 5 alternativas cada. São 8 de Português, 8 de Matemática, 30 de Física, Química, Biologia, História, Geografia e Inglês (5 de cada), 5 de Raciocínio lógico e 9 multidisciplinares.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 10,
+    "pagina_fim": 11,
+    "trecho": "O Exame é composto por uma redação e 60 questões objetivas com 5 alternativas cada.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=10"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "redacao",
+  "resposta": "A redação deve ser em prosa, com título, e vale de 0 a 100 pontos. Fugir do tema ou do gênero implica nota zero, assim como textos com 5 linhas ou menos, sem contar o título.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 10,
+    "pagina_fim": 11,
+    "trecho": "Textos com 5 linhas ou menos, sem contar o título, recebem nota zero.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=10"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "enem",
+  "resposta": "Sim. O número de inscrição do ENEM pode ser informado na inscrição, e a nota só é usada quando beneficia o candidato no cálculo da parte objetiva. Se o número estiver incorreto, a nota é desconsiderada.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 6,
+    "pagina_fim": 7,
+    "trecho": "A nota do ENEM somente será utilizada quando beneficiar o candidato no cálculo da parte objetiva da prova.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=6"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "pontuacao",
+  "resposta": "O acréscimo é de 3% para quem se declarar afrodescendente, 10% para quem cursou todo o Ensino Médio em escola pública no Brasil e 13% para quem atender às duas condições. A escolaridade pública é comprovada na matrícula.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 11,
+    "pagina_fim": 12,
+    "trecho": "Candidato que se declarar afrodescendente 3% Candidato que cursou integralmente o Ensino Médio em escola pública no Brasil 10% Candidato que atender às duas condições 13%",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=11"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "nota",
+  "resposta": "A nota final da prova é composta por 80% da parte objetiva e 20% da redação. Depois é aplicada a pontuação acrescida, quando houver direito.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 11,
+    "pagina_fim": 12,
+    "trecho": "A nota final da prova é composta por 80% da parte objetiva e 20% da redação.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=11"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "opcoes",
+  "resposta": "Sim. Na inscrição você escolhe uma 1ª e uma 2ª opção, e a 2ª pode ser de qualquer Fatec e período. A convocação pela 2ª opção só ocorre depois de chamados todos os aptos em 1ª opção.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 4,
+    "pagina_fim": 5,
+    "trecho": "A convocação pela 2ª opção ocorre somente depois de chamados todos os candidatos aptos em 1ª opção.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=4"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "inscricoes",
+  "resposta": "É possível fazer até 3 inscrições, para outros cursos, períodos ou Fatecs. Cada inscrição adicional exige novo pagamento da taxa, quando devido.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 6,
+    "pagina_fim": 7,
+    "trecho": "É possível realizar até 3 inscrições para concorrer a vagas em outros cursos, períodos ou Fatecs.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=6"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "prazo-inscricao",
+  "resposta": "O período de inscrições foi prorrogado até as 20h de 16 de novembro de 2026.",
+  "fontes": [
+   {
+    "documento": "Portaria CEETEPS-Presidência nº 5541, de 28 de outubro de 2026 - Prorroga o período de inscrições do Vestibular do 1º semestre de 2027",
+    "pagina": 1,
+    "pagina_fim": 1,
+    "trecho": "Fica prorrogado até as 20h do dia 16 de novembro de 2026, o período para as inscrições eletrônicas",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5541-2026.pdf#page=1"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "prazo-taxa",
+  "resposta": "O prazo de pagamento foi prorrogado até 17 de novembro de 2026. O pagamento precisa estar compensado até essa data para a inscrição valer.",
+  "fontes": [
+   {
+    "documento": "Portaria CEETEPS-Presidência nº 5579, de 13 de novembro de 2026 - Prorroga o prazo de pagamento da taxa de inscrição do Vestibular do 1º semestre de 2027",
+    "pagina": 1,
+    "pagina_fim": 1,
+    "trecho": "Fica prorrogado até o dia 17 de novembro de 2026 o prazo para pagamento da taxa de inscrição",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/Portaria-CEETEPS-Presidencia-5579-2026.pdf#page=1"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "pcd",
+  "resposta": "A solicitação é feita na Área do Candidato, e o prazo foi reaberto de 03/11/2026 até as 20h de 16/11/2026. TDAH, dislexia e outros transtornos de aprendizagem podem gerar atendimento diferenciado, mas não dão direito, por si só, à reserva de vagas.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 7,
+    "pagina_fim": 9,
+    "trecho": "O prazo foi reaberto e a solicitação deverá ser feita pela Área do Candidato, de 03/11/2026 até as 20h de 16/11/2026",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=7"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "resultado",
+  "resposta": "A classificação geral e a 1ª lista saem em 18/01/2027. A 2ª lista sai em 26/01/2027 e a 3ª em 03/02/2027, se houver vagas.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 11,
+    "pagina_fim": 12,
+    "trecho": "A classificação geral será divulgada em 18/01/2027. • A 1ª lista de convocados será divulgada junto com a classificação geral. • A 2ª lista será divulgada em 26/01/2027, se houver vagas. • A 3ª lista será divulgada em 03/02/2027, se houver vagas.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=11"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "gabarito",
+  "resposta": "O gabarito oficial sai em 16/12/2026, a partir das 15h.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 5,
+    "pagina_fim": 7,
+    "trecho": "Gabarito oficial 16/12/2026, a partir das 15h",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=5"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "matricula",
+  "resposta": "A matrícula é online. Os documentos principais são certificado de conclusão e histórico do Ensino Médio, documento de identidade, CPF, foto 3x4 e, quando aplicável, documento militar. A CNH não é aceita como identidade na matrícula.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 12,
+    "pagina_fim": 13,
+    "trecho": "A CNH e documentos de ordens ou conselhos profissionais não são aceitos como documento de identidade para fins de matrícula.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=12"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "treineiro",
+  "resposta": "Quem não terá concluído o Ensino Médio até a data da matrícula pode participar como treineiro, sem concorrer às vagas regulares.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 4,
+    "pagina_fim": 5,
+    "trecho": "poderá participar como treineiro(a), sem concorrer às vagas regulares.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=4"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "devolucao",
+  "resposta": "Como regra, a taxa paga não é devolvida. A exceção é o candidato que comparecer ao Exame e tiver as duas opções de curso não implantadas.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 7,
+    "pagina_fim": 9,
+    "trecho": "Como regra, a taxa paga não será devolvida.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=7"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "portao",
+  "resposta": "Os portões abrem às 12h e fecham às 13h. A prova dura 5 horas e é preciso ficar na sala, no mínimo, até as 15h30.",
+  "fontes": [
+   {
+    "documento": "Manual do Candidato - Vestibular Fatec 1º semestre 2027",
+    "pagina": 8,
+    "pagina_fim": 10,
+    "trecho": "A prova terá duração de 5 horas. O candidato deverá permanecer na sala, no mínimo, até as 15h30.",
+    "url": "https://assets.fatvestibulares.com.br/vestibularfatec/documentos/1SEM-27/ManualCandidato.pdf#page=8"
+   }
+  ],
+  "sem_resposta": false
+ },
+ {
+  "id": "sr-corte",
+  "resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+  "fontes": [],
+  "sem_resposta": true
+ },
+ {
+  "id": "sr-onibus",
+  "resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+  "fontes": [],
+  "sem_resposta": true
+ },
+ {
+  "id": "sr-estagio",
+  "resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+  "fontes": [],
+  "sem_resposta": true
+ },
+ {
+  "id": "sr-ead",
+  "resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+  "fontes": [],
+  "sem_resposta": true
+ },
+ {
+  "id": "sr-senha",
+  "resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+  "fontes": [],
+  "sem_resposta": true
+ },
+ {
+  "id": "c2-horario",
+  "resposta": "As turmas funcionam de segunda a sexta, nos períodos da manhã e da noite.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Guia do Aluno 2027 (fictício)",
+    "pagina": 1,
+    "pagina_fim": 1,
+    "trecho": "As turmas funcionam de segunda a sexta, nos períodos da manhã e da noite.",
+    "url": "https://example.com/escola/documento-1.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "id": "c2-faltas",
+  "resposta": "O aluno pode faltar a até 25% das aulas e repor uma aula por mês, com agendamento.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Guia do Aluno 2027 (fictício)",
+    "pagina": 2,
+    "pagina_fim": 2,
+    "trecho": "O aluno pode faltar a até 25% das aulas e repor uma aula por mês, com agendamento.",
+    "url": "https://example.com/escola/documento-1.pdf#page=2"
+   }
+  ]
+ },
+ {
+  "id": "c2-certificado",
+  "resposta": "O certificado é emitido ao fim de cada nível, com nota mínima 7,0.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Guia do Aluno 2027 (fictício)",
+    "pagina": 3,
+    "pagina_fim": 3,
+    "trecho": "O certificado é emitido ao fim de cada nível, com nota mínima 7,0.",
+    "url": "https://example.com/escola/documento-1.pdf#page=3"
+   }
+  ]
+ },
+ {
+  "id": "c2-valor",
+  "resposta": "A mensalidade do curso regular é de R$ 320,00, com material incluso.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Tabela de Valores 2027 (fictícia)",
+    "pagina": 1,
+    "pagina_fim": 1,
+    "trecho": "A mensalidade do curso regular é de R$ 320,00, com material incluso.",
+    "url": "https://example.com/escola/documento-2.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "id": "c2-desconto",
+  "resposta": "Há desconto de 10% para irmãos matriculados no mesmo semestre.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Tabela de Valores 2027 (fictícia)",
+    "pagina": 2,
+    "pagina_fim": 2,
+    "trecho": "Há desconto de 10% para irmãos matriculados no mesmo semestre.",
+    "url": "https://example.com/escola/documento-2.pdf#page=2"
+   }
+  ]
+ },
+ {
+  "id": "c2-emprestimo",
+  "resposta": "O empréstimo é de até dois livros por quinze dias.",
+  "sem_resposta": false,
+  "fontes": [
+   {
+    "documento": "Regulamento da Biblioteca (fictício)",
+    "pagina": 1,
+    "pagina_fim": 1,
+    "trecho": "O empréstimo é de até dois livros por quinze dias.",
+    "url": "https://example.com/escola/documento-3.pdf#page=1"
+   }
+  ]
+ },
+ {
+  "id": "c2-sr",
+  "resposta": "Não encontrei essa informação nos documentos da escola. Fale com a secretaria.",
+  "sem_resposta": true,
+  "fontes": []
+ }
+]
