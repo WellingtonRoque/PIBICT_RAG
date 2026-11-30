@@ -5,13 +5,14 @@ import { api, type ConversaResumo, type Pagina, type PerguntaAgrupada, type Peri
 import { Cabecalho } from '@/components/Cabecalho'
 import { Resultado, Vazio } from '@/components/Estados'
 import { Etiqueta } from '@/components/Etiqueta'
-import { FiltroPeriodo, usePeriodo } from '@/components/FiltroPeriodo'
+import { FiltroPeriodo } from '@/components/FiltroPeriodo'
 import { Grafico } from '@/components/Graficos'
 import { FaixaMetricas, Metrica, type Variacao } from '@/components/Metricas'
 import { Button } from '@/components/ui/button'
 import {
   data,
   dataHora,
+  diasCompletos,
   diasNoPeriodo,
   dinheiro,
   dinheiroFino,
@@ -25,27 +26,33 @@ import {
 } from '@/lib/formatos'
 import { useSessao } from '@/lib/sessao'
 import { useConsulta } from '@/lib/useConsulta'
+import { usePeriodo } from '@/lib/usePeriodo'
 
 export default function Painel() {
   const { periodo, mudar } = usePeriodo()
   const consulta = useConsulta(() => buscarTudo(periodo), `${periodo.inicio}|${periodo.fim}`)
-  const anterior = periodoAnterior(periodo)
+  const completos = diasCompletos(periodo)
+  const anterior = completos && periodoAnterior(completos)
   const { veCusto } = useSessao()
 
   return (
     <>
       <Cabecalho
         titulo="Painel"
-        descricao={`Variação em relação a ${data(anterior.inicio)} – ${data(anterior.fim)}`}
+        descricao={
+          anterior
+            ? `Variação só de dias completos, em relação a ${data(anterior.inicio)} – ${data(anterior.fim)}`
+            : 'Sem variação: o período só tem o dia de hoje'
+        }
         acoes={<FiltroPeriodo periodo={periodo} mudar={mudar} />}
       />
       <Resultado consulta={consulta} linhas={10}>
-        {({ atual, antes, serie, semResposta, recentes, temDocumentos }) =>
+        {({ atual, base, antes, serie, semResposta, recentes, temDocumentos }) =>
           atual.perguntas === 0 ? (
             <PainelVazio temDocumentos={temDocumentos} />
           ) : (
             <div className="space-y-7">
-              <Numeros atual={atual} antes={antes} dias={diasNoPeriodo(periodo)} />
+              <Numeros atual={atual} base={base} antes={antes} dias={diasNoPeriodo(periodo)} />
               <div className="grid gap-7 xl:grid-cols-2">
                 <Grafico
                   titulo="Perguntas por dia"
@@ -87,16 +94,19 @@ export default function Painel() {
 }
 
 async function buscarTudo(periodo: Periodo) {
+  // Compara só dias completos: hoje, pela metade, faria toda variação parecer queda.
+  const completos = diasCompletos(periodo)
   // Promise.all faz as buscas ao mesmo tempo e espera todas.
-  const [atual, antes, serie, semResposta, recentes, colecoes] = await Promise.all([
+  const [atual, base, antes, serie, semResposta, recentes, colecoes] = await Promise.all([
     api.resumo(periodo),
-    api.resumo(periodoAnterior(periodo)),
+    completos && api.resumo(completos),
+    completos && api.resumo(periodoAnterior(completos)),
     api.serie(periodo),
     api.relatorioPerguntas({ ...periodo, filtro: 'sem_resposta' }),
     api.conversas(periodo),
     api.colecoes(),
   ])
-  return { atual, antes, serie, semResposta, recentes, temDocumentos: colecoes.some((c) => c.documentos > 0) }
+  return { atual, base, antes, serie, semResposta, recentes, temDocumentos: colecoes.some((c) => c.documentos > 0) }
 }
 
 function linkConversas(periodo: Periodo, filtro?: string) {
@@ -119,9 +129,9 @@ function PainelVazio({ temDocumentos }: { temDocumentos: boolean }) {
   )
 }
 
-/** Diferença percentual; null quando não há período anterior com perguntas. */
-function comparar(agora: number, antes: Resumo, valorAntes: number, bom?: 'subir' | 'descer'): Variacao | null {
-  if (antes.perguntas === 0 || valorAntes === 0) return null
+/** Diferença percentual; null quando não há com o que comparar. */
+function comparar(agora: number | null, valorAntes: number | null, bom?: 'subir' | 'descer'): Variacao | null {
+  if (agora === null || valorAntes === null || valorAntes === 0) return null
   const fracao = agora / valorAntes - 1
   const texto = `${fracao > 0 ? '+' : ''}${percentual(fracao)}`
   // Mudança menor que 1% aparece, mas sem cor de boa ou ruim.
@@ -129,8 +139,8 @@ function comparar(agora: number, antes: Resumo, valorAntes: number, bom?: 'subir
 }
 
 /** Para taxas a diferença é em pontos percentuais (de 8% para 9% = +1 p.p.). */
-function compararTaxa(agora: number | null, antes: Resumo, valorAntes: number | null, bom: 'subir' | 'descer') {
-  if (antes.perguntas === 0 || agora === null || valorAntes === null) return null
+function compararTaxa(agora: number | null, valorAntes: number | null, bom: 'subir' | 'descer') {
+  if (agora === null || valorAntes === null) return null
   const pontos = (agora - valorAntes) * 100
   const texto = `${pontos > 0 ? '+' : ''}${umaCasa(pontos)} p.p.`
   return montarVariacao(Math.abs(pontos) < 0.05 ? 0 : pontos, texto, Math.abs(pontos) < 0.5 ? undefined : bom)
@@ -146,10 +156,21 @@ function montarVariacao(diferenca: number, texto: string, bom?: 'subir' | 'desce
   }
 }
 
-function Numeros({ atual, antes, dias }: { atual: Resumo; antes: Resumo; dias: number }) {
+interface PropsNumeros {
+  atual: Resumo
+  /** Só os dias completos do período, para a variação. */
+  base: Resumo | null
+  antes: Resumo | null
+  dias: number
+}
+
+function Numeros({ atual, base, antes, dias }: PropsNumeros) {
+  // Lê o mesmo valor nos dois períodos; sem perguntas em algum deles, não há comparação.
+  const par = (ler: (r: Resumo) => number | null): [number | null, number | null] =>
+    base?.perguntas && antes?.perguntas ? [ler(base), ler(antes)] : [null, null]
+  const custoMedio = (r: Resumo) => (r.custo_brl === null ? null : r.custo_brl / r.perguntas)
   const tokens = atual.tokens_entrada + atual.tokens_saida
   const custo = atual.custo_brl // null para quem não vê custo
-  const custoAntes = antes.custo_brl ?? 0
   return (
     <FaixaMetricas>
       <Metrica
@@ -157,14 +178,14 @@ function Numeros({ atual, antes, dias }: { atual: Resumo; antes: Resumo; dias: n
         valor={numero(atual.perguntas)}
         detalhe={`${umaCasa(atual.perguntas / dias)} por dia`}
         ajuda="Quantas perguntas os usuários fizeram ao assistente no período."
-        variacao={comparar(atual.perguntas, antes, antes.perguntas)}
+        variacao={comparar(...par((r) => r.perguntas))}
       />
       <Metrica
         rotulo="Tokens"
         valor={numeroCurto(tokens)}
         detalhe={`${numeroCurto(atual.tokens_entrada)} entrada, ${numeroCurto(atual.tokens_saida)} saída`}
         ajuda="Pedaços de texto lidos (entrada: pergunta e trechos) e escritos (saída: resposta) pelo modelo. O custo depende deles."
-        variacao={comparar(tokens, antes, antes.tokens_entrada + antes.tokens_saida)}
+        variacao={comparar(...par((r) => r.tokens_entrada + r.tokens_saida))}
       />
       {custo !== null && (
       <>
@@ -172,13 +193,13 @@ function Numeros({ atual, antes, dias }: { atual: Resumo; antes: Resumo; dias: n
         rotulo="Custo"
         valor={dinheiro(custo)}
         ajuda="Custo estimado do modelo de linguagem no período, em reais, pela cotação registrada no sistema."
-        variacao={comparar(custo, antes, custoAntes)}
+        variacao={comparar(...par((r) => r.custo_brl))}
       />
       <Metrica
         rotulo="Custo por pergunta"
         valor={dinheiroFino(custo / atual.perguntas)}
         ajuda="Custo do período dividido pelo número de perguntas. Mostra se cada resposta está ficando mais cara ou mais barata."
-        variacao={comparar(custo / atual.perguntas, antes, antes.perguntas ? custoAntes / antes.perguntas : 0, 'descer')}
+        variacao={comparar(...par(custoMedio), 'descer')}
       />
       </>
       )}
@@ -186,21 +207,21 @@ function Numeros({ atual, antes, dias }: { atual: Resumo; antes: Resumo; dias: n
         rotulo="Tempo médio"
         valor={segundos(atual.tempo_medio_ms)}
         ajuda="Tempo médio entre a pergunta e o fim da resposta."
-        variacao={comparar(atual.tempo_medio_ms, antes, antes.tempo_medio_ms, 'descer')}
+        variacao={comparar(...par((r) => r.tempo_medio_ms), 'descer')}
       />
       <Metrica
         rotulo="Sem resposta"
         valor={percentual(atual.taxa_sem_resposta)}
         detalhe={plural(Math.round(atual.taxa_sem_resposta * atual.perguntas), 'pergunta', 'perguntas')}
         ajuda="Parte das perguntas em que o assistente não encontrou a resposta nos documentos. Indica o que falta na base de conhecimento."
-        variacao={compararTaxa(atual.taxa_sem_resposta, antes, antes.taxa_sem_resposta, 'descer')}
+        variacao={compararTaxa(...par((r) => r.taxa_sem_resposta), 'descer')}
       />
       <Metrica
         rotulo="Satisfação"
         valor={atual.satisfacao === null ? '—' : percentual(atual.satisfacao)}
         detalhe={atual.satisfacao === null ? 'nenhuma avaliação' : undefined}
         ajuda="Avaliações positivas divididas pelo total de avaliações. Perguntas não avaliadas não entram na conta."
-        variacao={compararTaxa(atual.satisfacao, antes, antes.satisfacao, 'subir')}
+        variacao={compararTaxa(...par((r) => r.satisfacao), 'subir')}
       />
     </FaixaMetricas>
   )

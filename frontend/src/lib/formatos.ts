@@ -48,6 +48,13 @@ export function diasNoPeriodo({ inicio, fim }: Periodo) {
   return Math.round((dataLocal(fim).getTime() - dataLocal(inicio).getTime()) / 86_400_000) + 1
 }
 
+/** O período sem o dia de hoje, que ainda não terminou; null se não sobrar nenhum dia. */
+export function diasCompletos(p: Periodo): Periodo | null {
+  const ontem = somarDias(hoje(), -1)
+  const fim = p.fim > ontem ? ontem : p.fim
+  return p.inicio <= fim ? { inicio: p.inicio, fim } : null
+}
+
 /** Período do mesmo tamanho, imediatamente antes. */
 export function periodoAnterior(p: Periodo): Periodo {
   const dias = diasNoPeriodo(p)
