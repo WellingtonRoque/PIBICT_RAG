@@ -35,7 +35,8 @@ A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`.
 
 ### Usuário — `GET /api/admin/me`
 ```json
-{ "nome": "...", "email": "...", "cliente": { "id": "...", "nome": "..." } }
+{ "nome": "...", "email": "...", "cliente": { "id": "...", "nome": "..." },
+  "assistentes": [ { "slug": "...", "nome": "..." } ] }
 ```
 
 ### Métricas
@@ -92,7 +93,7 @@ coleção criada.
 ```
 `GET /api/admin/conversas/{id}` devolve a conversa completa, com
 ```json
-{ "fontes": [ { "documento": "...", "pagina": 8, "trecho": "...", "url": "https://...pdf#page=8" } ] }
+{ "fontes": [ { "documento": "...", "pagina": 8, "pagina_fim": 9, "trecho": "...", "url": "https://...pdf#page=8" } ] }
 ```
 A pergunta aparece sempre mascarada (ver "Segurança e LGPD" no `CLAUDE.md`).
 
@@ -100,9 +101,7 @@ A pergunta aparece sempre mascarada (ver "Segurança e LGPD" no `CLAUDE.md`).
 Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `nome`,
 `boas_vindas`, `perguntas_sugeridas`, `sem_resposta`, `cores` e `colecoes`.
 
-## Convenções propostas (a aprovar)
-
-O contrato acima não define estes detalhes; o mock precisa de um valor para cada um.
+## Convenções (aprovadas em 30/11/2026)
 
 - Datas `AAAA-MM-DD`; data e hora em ISO 8601 com fuso. Período `inicio`/`fim` inclusivo.
 - `taxa_sem_resposta` e `satisfacao` são frações de 0 a 1 (a tela mostra em %).
@@ -112,20 +111,21 @@ O contrato acima não define estes detalhes; o mock precisa de um valor para cad
 - O detalhe da conversa repete os campos da lista e acrescenta `resposta` e `fontes`.
 - Na conversa, `tokens` = entrada + saída.
 
-## Lacunas a resolver (sem mudar nada por enquanto)
+## Lacunas resolvidas (30/11/2026)
 
-1. **Qual assistente abrir?** Nenhuma rota informa o `slug`. Necessário antes das telas
-   Assistente e Testar.
-2. **Dados que o modelo do `CLAUDE.md` ainda não tem** (decidir na Etapa 5):
-   `colecoes.tipo`, `status` e `atualizada_em`; `documentos.paginas`, `status` e `erro`;
-   `interacoes.sem_resposta`; `ingestoes.status`, `progresso` e `avisos`; e a ligação entre
-   usuário logado e cliente. `documentos` também não tem `cliente_id`, usado nas regras de RLS.
-3. **Citação:** as `fontes` da conversa não têm `pagina_fim`, mas a regra fixa pede o
-   intervalo (ex.: p. 8–9) e o `POST /perguntar` já o devolve.
-4. **YAML × painel:** o `PUT` grava no banco, mas o YAML versionado é carregado no banco e
-   pode sobrescrever a edição. Definir quem vale (Etapa 7).
-5. **Upload × reprodutibilidade:** PDFs do experimento são versionados com manifesto; um PDF
-   enviado pelo painel não passa por isso (Etapa 7).
-6. **Custo em R$:** o Claude cobra em dólar; falta definir a cotação usada (Etapa 6).
-7. **Erros e login:** formato das mensagens de erro e envio do login do Supabase (Etapa 7).
-8. **Teste de isolamento:** deve cobrir também as rotas do ADM (Etapa 7).
+1. **Assistente:** o `GET /api/admin/me` lista os assistentes; com mais de um, o painel abre o
+   primeiro e deixa trocar.
+2. **Modelo de dados:** `CLAUDE.md` ganhou `usuarios`, `colecoes.tipo`, os campos de situação em
+   `documentos` e `ingestoes`, `documentos.cliente_id` e `interacoes.encontrou`. São calculados,
+   e não gravados: `sem_resposta` (= não `encontrou`) e, na coleção, `status` e `atualizada_em`
+   (da última ingestão; sem ingestão, `pendente` e `null`).
+3. **Citação:** as `fontes` da conversa têm `pagina_fim`.
+4. **YAML × painel:** vale o banco; o YAML só cria o assistente na primeira vez e não sobrescreve
+   sem opção explícita. Antes da avaliação, a configuração é exportada e versionada.
+5. **Upload × reprodutibilidade:** `documentos.origem` é `manifesto` ou `upload`; a avaliação usa
+   só documentos `manifesto`. Onde guardar o PDF enviado: decidir na Etapa 7.
+6. **Custo em R$:** cotação fixa, com data, junto dos preços; o valor é gravado já em R$.
+7. **Erros e login:** login do Supabase enviado em `Authorization: Bearer <token>`. Erro:
+   `{ "erro": { "codigo": "...", "mensagem": "..." } }`, com HTTP 400, 401, 404, 409, 422 ou 500.
+   Recurso de outro cliente responde 404, sem revelar que existe.
+8. **Teste de isolamento:** cobre também todas as rotas do ADM.

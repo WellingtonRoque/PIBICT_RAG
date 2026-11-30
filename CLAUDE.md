@@ -118,17 +118,19 @@ PIBICT_RAG/              (raiz do repositório)
 
 ```
 clientes     (id, nome, slug)
-colecoes     (id, cliente_id, nome, modelo_embedding)
-documentos   (id, colecao_id, titulo, arquivo, fonte_url, baixado_em, metadados JSONB)
+usuarios     (id, cliente_id, nome, email)   login do ADM; id = usuário do Supabase
+colecoes     (id, cliente_id, nome, tipo, modelo_embedding)
+documentos   (id, colecao_id, cliente_id, titulo, arquivo, fonte_url, baixado_em, paginas,
+              status, erro, origem, metadados JSONB)
 trechos      (id, documento_id, cliente_id, colecao_id, pagina, pagina_fim, posicao, texto,
               metadados JSONB, embedding vector, texto_busca tsvector)
 assistentes  (id, cliente_id, slug, config JSONB)
 assistente_colecoes (assistente_id, colecao_id, cliente_id)
 sessoes      (id, assistente_id, criada_em)
 interacoes   (id, sessao_id, cliente_id, pergunta (mascarada), resposta, fontes, tempos,
-              tokens_entrada, tokens_saida, custo_estimado, util, categoria)
-ingestoes    (id, colecao_id, cliente_id, inicio, fim, documentos, trechos, tempo,
-              custo_estimado)
+              tokens_entrada, tokens_saida, custo_estimado, encontrou, util, categoria)
+ingestoes    (id, colecao_id, cliente_id, inicio, fim, status, progresso, avisos JSONB,
+              documentos, trechos, tempo, custo_estimado)
 ```
 
 - Um assistente pode usar várias coleções (ex.: `vestibular-2027-1`, que muda a cada
@@ -151,6 +153,9 @@ ingestoes    (id, colecao_id, cliente_id, inicio, fim, documentos, trechos, temp
 
 Cada assistente tem um arquivo `assistentes/<slug>.yaml`, versionado. `src/assistentes.py`
 lê o arquivo e grava em `assistentes.config` (JSONB); em execução, a API lê do banco.
+O banco é quem vale: o YAML só cria o assistente na primeira vez e não sobrescreve o que foi
+editado no painel, a não ser com uma opção explícita. Antes da avaliação, a configuração
+usada é exportada para o YAML e versionada.
 Campos:
 
 - `nome`, `cores` (tema da interface), `boas_vindas`
@@ -167,7 +172,8 @@ Campos:
 
 Cada interação grava `tokens_entrada`, `tokens_saida` (lidos da resposta da API do
 Claude) e `custo_estimado`. Cada ingestão grava tempo e `custo_estimado`. Os preços por
-token ficam em um único lugar do código, com a data em que foram conferidos.
+token e a cotação do dólar ficam em um único lugar do código, com a data em que foram
+conferidos. O custo é gravado em R$, já convertido, no momento da interação.
 
 ## Segurança e LGPD
 
@@ -248,7 +254,9 @@ Regras:
 - Acessível (teclado, leitor de tela, bom contraste) e responsivo (o ADM funciona em
   notebook pequeno).
 - Sem logos ou marcas da Fatec/CPS sem autorização: usar espaços reservados.
-- A proposta visual é aprovada antes de codar as telas, e as telas são feitas uma por vez.
+- A proposta visual é aprovada antes de codar as telas. Na Etapa 4, as telas saem em duas
+  rodadas, sem parar entre elas: A (layout, Login, Painel e Base de conhecimento) e B
+  (Conversas, Assistente e Testar), com um commit por tela.
 
 ## UX do MVP
 
@@ -272,7 +280,9 @@ Regras:
 3. Teste de embeddings (BGE-M3 × E5, 20 perguntas, Recall@5 e MRR), já por
    `gerar_embeddings()`. Parte 1 (código e métricas) mesclada; **pausada** em 30/11/2026:
    as perguntas e a comparação são retomadas na Etapa 5
-4. Interface ADM com mock (agora): telas de `/admin` e contrato em `docs/api-admin.md`
+4. Interface ADM com mock (agora): **todas** as telas de `/admin` com dados fictícios (Login
+   simulado, Painel, Base de conhecimento, Conversas, Assistente e Testar) e contrato em
+   `docs/api-admin.md`. Só depois de entregue voltamos ao back-end (Etapa 5)
 5. Banco multi-cliente (`sql/esquema.sql`, com RLS), indexação com registro da ingestão,
    busca densa e híbrida (RRF) medidas com e sem, e teste de isolamento; começa por
    retomar a Etapa 3 e escolher o modelo de embedding
