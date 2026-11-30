@@ -118,7 +118,8 @@ PIBICT_RAG/              (raiz do repositório)
 
 ```
 clientes     (id, nome, slug)
-usuarios     (id, cliente_id, nome, email)   login do ADM; id = usuário do Supabase
+usuarios     (id, cliente_id, papel, nome, email)   login do ADM; id = usuário do Supabase;
+              papel = plataforma | admin | leitura; cliente_id vazio só para plataforma
 colecoes     (id, cliente_id, nome, tipo, modelo_embedding)
 documentos   (id, colecao_id, cliente_id, titulo, arquivo, fonte_url, baixado_em, paginas,
               status, erro, origem, metadados JSONB)
@@ -128,7 +129,8 @@ assistentes  (id, cliente_id, slug, config JSONB)
 assistente_colecoes (assistente_id, colecao_id, cliente_id)
 sessoes      (id, assistente_id, criada_em)
 interacoes   (id, sessao_id, cliente_id, pergunta (mascarada), resposta, fontes, tempos,
-              tokens_entrada, tokens_saida, custo_estimado, encontrou, util, categoria)
+              tokens_entrada, tokens_saida, custo_estimado, encontrou, util, categoria,
+              teste)
 ingestoes    (id, colecao_id, cliente_id, inicio, fim, status, progresso, avisos JSONB,
               documentos, trechos, tempo, custo_estimado)
 ```
@@ -146,6 +148,9 @@ ingestoes    (id, colecao_id, cliente_id, inicio, fim, status, progresso, avisos
 - Row Level Security ligada em todas as tabelas com `cliente_id`. A API não usa um
   papel do banco que ignore RLS, e o `cliente_id` é definido no servidor: no chat, vem do
   assistente consultado; no ADM, do usuário logado. Nunca de um campo enviado pelo navegador.
+  Única exceção: o papel `plataforma` escolhe o cliente no topo do painel; o servidor confere o
+  papel antes de aceitar a escolha e recusa (403) a de qualquer outro papel. Cada requisição
+  trabalha com um cliente só, então a RLS é a mesma para todos os papéis.
 - As políticas e a estrutura ficam em `sql/esquema.sql`. Mudanças no esquema passam
   pelo bolsista antes de rodar no Supabase.
 
@@ -158,7 +163,7 @@ editado no painel, a não ser com uma opção explícita. Antes da avaliação, 
 usada é exportada para o YAML e versionada.
 Campos:
 
-- `nome`, `cores` (tema da interface), `boas_vindas`
+- `nome`, `cores` (tema da interface: `{primaria, destaque}`, em `#rrggbb`), `boas_vindas`
 - `perguntas_sugeridas` (lista)
 - `pergunta_contexto` e `filtro`: pergunta feita ao usuário no início (ex.: curso de
   interesse) e o campo de `metadados` dos trechos que a resposta filtra
@@ -236,14 +241,28 @@ Duas interfaces no mesmo app React, em rotas diferentes:
 | Rota | Tela | O que faz |
 |---|---|---|
 | `/admin/login` | Login | Simulado no mock; depois login do Supabase |
-| `/admin` | Painel | Cards (perguntas, tokens, custo em R$, tempo médio, % sem resposta, satisfação), gráficos por dia (perguntas e custo) e filtro de período |
+| `/admin` | Painel | Métricas com variação e ajuda, gráficos por dia (perguntas e custo; sem custo, tokens) com o dia atual parcial, lista única de perguntas com filtro "Sem resposta (N)" agrupado e filtro de período |
 | `/admin/colecoes` | Base de conhecimento | Coleções (mutável/estável), nº de documentos e trechos, última atualização, botão "indexar" |
 | `/admin/colecoes/:id` | Coleção | Documentos e status, upload de PDF com título, fonte_url, baixado_em e metadados, progresso da indexação, trechos de um documento |
 | `/admin/conversas` | Conversas | Lista paginada com filtros (sem resposta, avaliação negativa, busca por texto) e detalhe com resposta, fontes, tokens, custo e tempo |
+| `/admin/relatorios` | Relatórios | Tabelas por dia, por documento e por pergunta, com exportação em CSV |
 | `/admin/assistente` | Assistente | Edita nome, boas-vindas, perguntas sugeridas, mensagem de "sem resposta", cores e coleções, com pré-visualização |
 | `/admin/testar` | Testar | Chat de teste com o assistente configurado |
 
+Papéis de acesso:
+
+| Papel | Clientes | Custo em R$ | Pode editar |
+|---|---|---|---|
+| Plataforma | todos, um por vez (seletor no topo) | vê | sim |
+| Admin do cliente | só o próprio | não vê (vê o uso) | sim |
+| Leitura | só o próprio | não vê (vê o uso) | não |
+
 Regras:
+- O servidor garante os papéis (custo `null`, 403 ao editar); esconder botões na tela é só
+  conforto. O teste de isolamento cobre os três papéis.
+- `interacoes.fontes` guarda o id do documento, para o relatório por documento.
+- Perguntas feitas na tela Testar são gravadas com `interacoes.teste = true` e não entram nas
+  métricas, na lista de Conversas nem na avaliação.
 - As telas só falam com a API pela camada `frontend/src/api/`, que tem duas implementações
   com as mesmas funções: **mock** (lê fixtures JSON) e **real** (`fetch`). A variável
   `VITE_USE_MOCK=true/false` escolhe qual usar; trocar não pode exigir mudança nas telas.
@@ -281,7 +300,7 @@ Regras:
    `gerar_embeddings()`. Parte 1 (código e métricas) mesclada; **pausada** em 30/11/2026:
    as perguntas e a comparação são retomadas na Etapa 5
 4. Interface ADM com mock (agora): **todas** as telas de `/admin` com dados fictícios (Login
-   simulado, Painel, Base de conhecimento, Conversas, Assistente e Testar) e contrato em
+   simulado, Painel, Base de conhecimento, Conversas, Relatórios, Assistente e Testar) e contrato em
    `docs/api-admin.md`. Só depois de entregue voltamos ao back-end (Etapa 5)
 5. Banco multi-cliente (`sql/esquema.sql`, com RLS), indexação com registro da ingestão,
    busca densa e híbrida (RRF) medidas com e sem, e teste de isolamento; começa por

@@ -28,7 +28,7 @@ As bibliotecas entram no `requirements.txt` à medida que cada etapa começa.
 - Windows com Python 3.12 e Git
 - Projeto no Supabase com a extensão `vector` ativada
 - Chave da API do Claude (opcional por enquanto: sem ela, o teste do Claude é pulado)
-- Node.js LTS (front-end)
+- Node.js LTS (front-end; versão usada: 26)
 - No Windows, **Visual C++ Redistributable x64**, exigido pelo torch (embeddings). Sem ele,
   o torch falha ao carregar com `WinError 126` em `shm.dll`
 
@@ -76,12 +76,28 @@ Saída esperada (sem a chave do Claude):
 
 O script termina com código 1 se algum item falhar. "PULADO" não conta como falha.
 
+## Painel de administração (front-end)
+
+Funciona com dados fictícios, sem back-end:
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Abra `http://localhost:5173/admin`. O login é simulado: qualquer e-mail e senha entram. Acrescente
+`?simular=erro`, `?simular=vazio` ou `?simular=carregando` ao endereço para ver esses estados.
+Uploads e indexações somem ao recarregar a página. Para usar a API real (Etapa 7), copie
+`frontend/.env.example` para `frontend/.env.local` e defina `VITE_USE_MOCK=false`.
+
 ## Estrutura
 
 ```
 data/raw/<colecao>/  PDFs oficiais (versionados) + manifesto.yaml (título, origem, data e metadados de cada arquivo)
 data/processed/   trechos extraídos, gerados pelo código (não versionados)
 src/              código do pipeline (ingestão, indexação, recuperação, geração, API)
+frontend/         interface em React (painel /admin; chat na Etapa 8)
 avaliacao/        perguntas com gabarito e scripts de métricas
 tests/            testes
 docs/diario.md    diário de desenvolvimento e pendências

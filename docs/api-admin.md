@@ -2,13 +2,29 @@
 
 Formatos usados pelo painel `/admin`. As fixtures do mock (Etapa 4) e o FastAPI (Etapa 7)
 seguem exatamente estes formatos. O `cliente_id` vem do usuário logado, **nunca** do
-navegador: nenhuma rota recebe `cliente_id`.
+navegador. A única exceção é o papel `plataforma` (ver "Papéis").
+
+## Papéis
+
+| `papel` | Clientes | `custo_brl` | Rotas que alteram dados |
+|---|---|---|---|
+| `plataforma` | todos, um por vez | valor | permitidas |
+| `admin` | só o próprio | `null` | permitidas |
+| `leitura` | só o próprio | `null` | 403 `sem_permissao` |
+
+- `plataforma` escolhe o cliente no cabeçalho `X-Cliente-Id`. O servidor confere o papel antes de
+  usar o valor. Enviado por outro papel: 403. `plataforma` sem o cabeçalho: 422
+  `escolha_cliente` (menos em `/me` e nas rotas `/plataforma/...`).
+- O custo é retirado no servidor (`custo_brl: null`), não só escondido na tela.
+- `/plataforma/...` responde 403 para os outros papéis.
 
 ## Resumo das rotas
 
 | Método | Rota | Devolve |
 |---|---|---|
-| GET | `/api/admin/me` | usuário logado e seu cliente |
+| GET | `/api/admin/me` | usuário logado, papel e cliente |
+| GET | `/api/admin/plataforma/clientes` | todos os clientes (só `plataforma`) |
+| GET | `/api/admin/plataforma/clientes/{id}` | um cliente (só `plataforma`) |
 | GET | `/api/admin/metricas/resumo?inicio=&fim=` | totais do período |
 | GET | `/api/admin/metricas/serie?inicio=&fim=&agrupar=dia` | valores por dia |
 | GET | `/api/admin/colecoes` | coleções do cliente |
@@ -21,10 +37,14 @@ navegador: nenhuma rota recebe `cliente_id`.
 | GET | `/api/admin/documentos/{id}/trechos?pagina=` | trechos (lista paginada) |
 | GET | `/api/admin/conversas?inicio=&fim=&filtro=sem_resposta\|negativas&busca=&pagina=` | conversas (lista paginada) |
 | GET | `/api/admin/conversas/{id}` | conversa completa |
+| GET | `/api/admin/relatorios/documentos?inicio=&fim=` | uso de cada documento |
+| GET | `/api/admin/relatorios/perguntas?inicio=&fim=&filtro=sem_resposta&pagina=` | perguntas iguais agrupadas (lista paginada) |
 | GET | `/api/admin/assistentes/{slug}` | configuração do assistente |
 | PUT | `/api/admin/assistentes/{slug}` | configuração salva |
 
-A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`.
+A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`, com `"teste": true` a mais na
+requisição. O campo só vale com login do ADM do mesmo cliente do assistente (sem isso, 401 ou
+404); a interação é gravada com `teste` e fica fora das métricas e da lista de conversas.
 
 **Lista paginada** (sempre este formato):
 ```json
@@ -35,9 +55,17 @@ A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`.
 
 ### Usuário — `GET /api/admin/me`
 ```json
-{ "nome": "...", "email": "...", "cliente": { "id": "...", "nome": "..." },
+{ "nome": "...", "email": "...", "papel": "plataforma|admin|leitura",
+  "cliente": { "id": "...", "nome": "..." },
   "assistentes": [ { "slug": "...", "nome": "..." } ] }
 ```
+Para `plataforma`, `cliente` e `assistentes` são do cliente escolhido; sem escolha, `null` e `[]`.
+
+### Clientes — `GET /api/admin/plataforma/clientes`
+```json
+[ { "id": "...", "nome": "...", "slug": "..." } ]
+```
+Com `/{id}`, devolve um item no mesmo formato.
 
 ### Métricas
 `GET /api/admin/metricas/resumo?inicio=&fim=`
@@ -47,8 +75,25 @@ A tela "Testar" usa o `POST /perguntar` definido no `CLAUDE.md`.
 ```
 `GET /api/admin/metricas/serie?inicio=&fim=&agrupar=dia`
 ```json
-[ { "data": "2026-11-30", "perguntas": 0, "tokens_entrada": 0, "tokens_saida": 0, "custo_brl": 0.0 } ]
+[ { "data": "2026-11-30", "perguntas": 0, "sem_resposta": 0, "tokens_entrada": 0, "tokens_saida": 0, "custo_brl": 0.0 } ]
 ```
+
+### Relatórios
+Por dia: usa `metricas/serie`. Por documento, `GET /api/admin/relatorios/documentos`:
+```json
+[ { "documento_id": "...", "titulo": "...", "citacoes": 0, "positivas": 0, "negativas": 0 } ]
+```
+`citacoes` = respostas que citaram o documento (uma resposta pode citar vários). Documentos nunca
+citados aparecem com 0; documento removido, com `documento_id: null`.
+
+Por pergunta, `GET /api/admin/relatorios/perguntas` (lista paginada, da mais para a menos frequente):
+```json
+{ "pergunta": "...", "total": 0, "sem_resposta": 0, "positivas": 0, "negativas": 0,
+  "tokens": 0, "custo_brl": 0.0, "ultima_em": "..." }
+```
+São iguais as perguntas que só diferem em maiúsculas, acentos, pontuação ou espaços.
+
+O CSV é montado pelo painel a partir dessas rotas (sem rota nova).
 
 ### Coleções
 `GET /api/admin/colecoes`
@@ -99,7 +144,10 @@ A pergunta aparece sempre mascarada (ver "Segurança e LGPD" no `CLAUDE.md`).
 
 ### Assistente — `GET` e `PUT /api/admin/assistentes/{slug}`
 Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `nome`,
-`boas_vindas`, `perguntas_sugeridas`, `sem_resposta`, `cores` e `colecoes`.
+`boas_vindas`, `perguntas_sugeridas`, `sem_resposta`, `cores` e `colecoes` (nomes das coleções).
+```json
+"cores": { "primaria": "#0b5d66", "destaque": "#ffe27a" }
+```
 
 ## Convenções (aprovadas em 30/11/2026)
 
@@ -110,6 +158,8 @@ Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `no
 - `status` de coleção e de ingestão usa os mesmos quatro valores dos documentos.
 - O detalhe da conversa repete os campos da lista e acrescenta `resposta` e `fontes`.
 - Na conversa, `tokens` = entrada + saída.
+- O painel calcula, sem rota nova: variação (dois `resumo`, um por período), custo por pergunta
+  (`custo_brl` ÷ `perguntas`) e o filtro "Sem resposta" (`relatorios/perguntas` com `filtro`).
 
 ## Lacunas resolvidas (30/11/2026)
 
@@ -126,6 +176,6 @@ Usa os campos de "Configuração do assistente" do `CLAUDE.md`. A tela edita `no
    só documentos `manifesto`. Onde guardar o PDF enviado: decidir na Etapa 7.
 6. **Custo em R$:** cotação fixa, com data, junto dos preços; o valor é gravado já em R$.
 7. **Erros e login:** login do Supabase enviado em `Authorization: Bearer <token>`. Erro:
-   `{ "erro": { "codigo": "...", "mensagem": "..." } }`, com HTTP 400, 401, 404, 409, 422 ou 500.
+   `{ "erro": { "codigo": "...", "mensagem": "..." } }`, com HTTP 400, 401, 403, 404, 409, 422 ou 500.
    Recurso de outro cliente responde 404, sem revelar que existe.
-8. **Teste de isolamento:** cobre também todas as rotas do ADM.
+8. **Teste de isolamento:** cobre também todas as rotas do ADM, com os três papéis.
