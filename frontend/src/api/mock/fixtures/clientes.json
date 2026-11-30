@@ -2,23 +2,11 @@
  {
   "id": "cli-1",
   "nome": "Vestibular Fatec Indaiatuba",
-  "slug": "vestibular-fatec-indaiatuba",
-  "assistentes": [
-   {
-    "slug": "vestibular-fatec-indaiatuba",
-    "nome": "Assistente do Vestibular"
-   }
-  ]
+  "slug": "vestibular-fatec-indaiatuba"
  },
  {
   "id": "cli-2",
   "nome": "Escola de Idiomas Exemplo",
-  "slug": "escola-idiomas-exemplo",
-  "assistentes": [
-   {
-    "slug": "escola-idiomas-exemplo",
-    "nome": "Assistente da Escola"
-   }
-  ]
+  "slug": "escola-idiomas-exemplo"
  }
 ]

@@ -246,10 +246,23 @@ def gravar_contas():
         {"id": "col-3", "cliente_id": "cli-2", "nome": "cursos-2027", "tipo": "mutavel",
          "atualizada_em": "2026-11-10T09:15:00-03:00", "status": "indexado"}])
     gravar("clientes.json", [
-        {"id": "cli-1", "nome": "Vestibular Fatec Indaiatuba", "slug": "vestibular-fatec-indaiatuba",
-         "assistentes": [{"slug": "vestibular-fatec-indaiatuba", "nome": "Assistente do Vestibular"}]},
-        {"id": "cli-2", "nome": "Escola de Idiomas Exemplo", "slug": "escola-idiomas-exemplo",
-         "assistentes": [{"slug": "escola-idiomas-exemplo", "nome": "Assistente da Escola"}]}])
+        {"id": "cli-1", "nome": "Vestibular Fatec Indaiatuba", "slug": "vestibular-fatec-indaiatuba"},
+        {"id": "cli-2", "nome": "Escola de Idiomas Exemplo", "slug": "escola-idiomas-exemplo"}])
+    gravar("assistentes.json", [
+        {"slug": "vestibular-fatec-indaiatuba", "cliente_id": "cli-1", "config": {
+            "nome": "Assistente do Vestibular",
+            "boas_vindas": "Olá! Respondo dúvidas sobre o Vestibular com base nos documentos oficiais.",
+            "perguntas_sugeridas": ["Que dia é a prova?", "Qual o valor da taxa de inscrição?", "Quais documentos preciso para a matrícula?"],
+            "sem_resposta": SEM_RESPOSTA,
+            "cores": {"primaria": "#0b5d66", "destaque": "#ffe27a"},
+            "colecoes": [COLECAO, "fatec-indaiatuba-institucional"]}},
+        {"slug": "escola-idiomas-exemplo", "cliente_id": "cli-2", "config": {
+            "nome": "Assistente da Escola",
+            "boas_vindas": "Oi! Pergunte sobre turmas, valores e regras da escola.",
+            "perguntas_sugeridas": ["Quanto custa o curso?", "Quantas faltas posso ter?"],
+            "sem_resposta": "Não encontrei essa informação nos documentos da escola. Fale com a secretaria.",
+            "cores": {"primaria": "#5b3a8c", "destaque": "#ffd0a8"},
+            "colecoes": ["cursos-2027"]}}])
     gravar("usuarios.json", [
         {"papel": "plataforma", "cliente_id": None, "nome": "Pessoa da Plataforma", "email": "plataforma@exemplo.com"},
         {"papel": "admin", "cliente_id": "cli-1", "nome": "Pessoa Administradora", "email": "admin@exemplo.com"},

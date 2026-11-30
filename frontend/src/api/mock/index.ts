@@ -1,6 +1,7 @@
 // Implementação falsa da API: lê as fixtures e guarda as mudanças só na memória
 // (recarregar a página desfaz uploads e indexações).
 import { dataLocal, isoLocal } from '@/lib/formatos'
+import { acharAssistente, nomesDosAssistentes, responder, salvarAssistente } from './assistentes'
 import * as sessao from './sessao'
 import {
   ErroApi,
@@ -22,7 +23,7 @@ import {
 const POR_PAGINA = 20
 
 type DocumentoMock = Documento & { colecao_id: string }
-type ColecaoMock = Omit<Colecao, 'documentos' | 'trechos'> & { cliente_id: string }
+type ColecaoMock = Omit<Colecao, 'documentos' | 'trechos' | 'ingestao_id'> & { ingestao_id?: string; cliente_id: string }
 type ConversaMock = Conversa & { cliente_id: string; custo_brl: number; tokens_entrada: number; tokens_saida: number }
 
 interface Estado {
@@ -170,7 +171,7 @@ function agrupar(lista: ConversaMock[]): PerguntaAgrupada[] {
 
 function montarColecao(e: Estado, { cliente_id: _c, ...colecao }: ColecaoMock): Colecao {
   const docs = e.documentos.filter((d) => d.colecao_id === colecao.id)
-  return { ...colecao, documentos: docs.length, trechos: docs.reduce((t, d) => t + d.trechos, 0) }
+  return { ...colecao, ingestao_id: colecao.ingestao_id ?? null, documentos: docs.length, trechos: docs.reduce((t, d) => t + d.trechos, 0) }
 }
 
 /** Tira o campo que só existe no mock. */
@@ -207,6 +208,7 @@ function concluir(e: Estado, ing: IngestaoMock): Ingestao {
   const colecao = e.colecoes.find((c) => c.id === ing.colecaoId)
   if (colecao) {
     colecao.status = 'indexado'
+    colecao.ingestao_id = undefined
     colecao.atualizada_em = isoLocal(new Date())
   }
   const docs = e.documentos.filter((d) => ing.alvos.some((a) => a.id === d.id))
@@ -242,7 +244,7 @@ export const apiMock: Api = {
       email,
       papel,
       cliente: cliente ? { id: cliente.id, nome: cliente.nome } : null,
-      assistentes: cliente?.assistentes ?? [],
+      assistentes: cliente ? nomesDosAssistentes(cliente.id) : [],
     }
   },
   clientes: async () => sessao.listarClientes(),
@@ -363,6 +365,7 @@ export const apiMock: Api = {
     colecao.status = 'processando'
     for (const doc of alvos) doc.status = 'processando'
     const ingestao_id = `ing-${proximoId++}`
+    colecao.ingestao_id = ingestao_id
     const ing: IngestaoMock = { colecaoId, inicio: Date.now(), duracao: 6000, alvos: [...alvos], resultado: null }
     ingestoes.set(ingestao_id, ing)
     setTimeout(() => (ing.resultado = concluir(e, ing)), ing.duracao)
@@ -411,6 +414,54 @@ export const apiMock: Api = {
     const achada = (await estado()).conversas.find((c) => c.id === id && c.cliente_id === cliente)
     if (!achada) throw new ErroApi('nao_encontrada', 'Conversa não encontrada.')
     return { ...resumirConversa(achada), resposta: achada.resposta, fontes: achada.fontes }
+  },
+
+  async assistente(slug) {
+    await rede()
+    return acharAssistente(slug, sessao.clienteAtual())
+  },
+
+  async salvarAssistente(slug, config) {
+    await rede()
+    sessao.exigirEdicao()
+    const cliente = sessao.clienteAtual()
+    const doCliente = (await estado()).colecoes.filter((c) => c.cliente_id === cliente).map((c) => c.nome)
+    return salvarAssistente(slug, cliente, config, doCliente)
+  },
+
+  // Não grava nada: pergunta de teste fica fora das métricas e das conversas.
+  async perguntarTeste({ assistente, sessao: idSessao, pergunta }, aoReceber, sinal) {
+    const inicio = Date.now()
+    await rede()
+    sessao.exigirEdicao()
+    const cliente = sessao.clienteAtual()
+    const config = acharAssistente(assistente, cliente)
+    const e = await estado()
+    // Só vale fonte de documento indexado nas coleções escolhidas para o assistente.
+    const consultaveis = new Set(
+      e.documentos
+        .filter((d) => {
+          const colecao = e.colecoes.find((c) => c.id === d.colecao_id)
+          return colecao?.cliente_id === cliente && config.colecoes.includes(colecao.nome) && d.status === 'indexado'
+        })
+        .map((d) => d.titulo),
+    )
+    const achada = responder(pergunta, e.conversas.filter((c) => c.cliente_id === cliente))
+    const fontes = (achada?.fontes ?? []).filter((f) => consultaveis.has(f.documento))
+    const resposta = achada && fontes.length > 0 ? achada.resposta : config.sem_resposta
+    for (const pedaco of resposta.split(/(?<=\s)/)) {
+      await new Promise((pronto) => setTimeout(pronto, 30))
+      sinal.throwIfAborted()
+      aoReceber(pedaco)
+    }
+    return {
+      resposta,
+      fontes,
+      encontrou: fontes.length > 0,
+      id_interacao: `teste-${proximoId++}`,
+      sessao: idSessao || `sessao-${proximoId++}`,
+      tempo_ms: Date.now() - inicio,
+    }
   },
 
   async relatorioDocumentos(periodo) {

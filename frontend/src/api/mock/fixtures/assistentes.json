@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "vestibular-fatec-indaiatuba",
+  "cliente_id": "cli-1",
+  "config": {
+   "nome": "Assistente do Vestibular",
+   "boas_vindas": "Olá! Respondo dúvidas sobre o Vestibular com base nos documentos oficiais.",
+   "perguntas_sugeridas": [
+    "Que dia é a prova?",
+    "Qual o valor da taxa de inscrição?",
+    "Quais documentos preciso para a matrícula?"
+   ],
+   "sem_resposta": "Não encontrei essa informação nos documentos oficiais. Consulte o site do Vestibular ou fale com a secretaria da unidade.",
+   "cores": {
+    "primaria": "#0b5d66",
+    "destaque": "#ffe27a"
+   },
+   "colecoes": [
+    "vestibular-2027-1",
+    "fatec-indaiatuba-institucional"
+   ]
+  }
+ },
+ {
+  "slug": "escola-idiomas-exemplo",
+  "cliente_id": "cli-2",
+  "config": {
+   "nome": "Assistente da Escola",
+   "boas_vindas": "Oi! Pergunte sobre turmas, valores e regras da escola.",
+   "perguntas_sugeridas": [
+    "Quanto custa o curso?",
+    "Quantas faltas posso ter?"
+   ],
+   "sem_resposta": "Não encontrei essa informação nos documentos da escola. Fale com a secretaria.",
+   "cores": {
+    "primaria": "#5b3a8c",
+    "destaque": "#ffd0a8"
+   },
+   "colecoes": [
+    "cursos-2027"
+   ]
+  }
+ }
+]

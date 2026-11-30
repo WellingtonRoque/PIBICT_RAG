@@ -59,7 +59,7 @@ export default function Colecoes() {
 }
 
 function LinhaColecao({ colecao, recarregar }: { colecao: Colecao; recarregar: () => void }) {
-  const { ingestao, erro, indexar, ocupado } = useIndexacao(colecao.id, colecao.status, recarregar)
+  const { ingestao, erro, indexar, ocupado } = useIndexacao(colecao, recarregar)
   const { podeEditar } = useSessao()
   const destino = `/admin/colecoes/${colecao.id}`
   return (

@@ -1,65 +1,51 @@
 import { useEffect, useRef, useState } from 'react'
-import { api, type Ingestao, type StatusProcessamento } from '@/api'
-
-// Indexações em andamento (coleção → ingestão), para continuar acompanhando ao trocar de tela.
-const ativas = new Map<string, string>()
+import { api, type Colecao, type Ingestao } from '@/api'
 
 /** Inicia e acompanha a indexação de uma coleção, perguntando o andamento a cada segundo. */
-export function useIndexacao(colecaoId: string, status: StatusProcessamento, aoMudar: () => void) {
+export function useIndexacao(colecao: Colecao, aoMudar: () => void) {
   const [ingestao, setIngestao] = useState<Ingestao | null>(null)
   const [erro, setErro] = useState('')
   const [iniciando, setIniciando] = useState(false)
-  const [rodada, setRodada] = useState(0)
   const avisar = useRef(aoMudar)
   useEffect(() => {
     avisar.current = aoMudar
   })
 
+  // A coleção diz qual indexação está em andamento: funciona ao trocar de tela ou recarregar.
+  const id = colecao.ingestao_id
   useEffect(() => {
-    const id = ativas.get(colecaoId)
-    if (!id && status !== 'processando') return
+    if (!id) return
     let parar = false
-    let espera: ReturnType<typeof setTimeout>
-    async function perguntar() {
+    let espera: ReturnType<typeof setTimeout> | undefined
+    async function perguntar(ingestaoId: string) {
       try {
-        if (id) {
-          const atual = await api.ingestao(id)
-          if (parar) return
-          setIngestao(atual)
-          if (atual.status === 'indexado' || atual.status === 'erro') {
-            ativas.delete(colecaoId)
-            avisar.current()
-            return
-          }
-        } else {
-          // Indexação iniciada em outro lugar: só dá para reler a situação da coleção.
+        const atual = await api.ingestao(ingestaoId)
+        if (parar) return
+        setIngestao(atual)
+        if (atual.status === 'indexado' || atual.status === 'erro') {
           avisar.current()
+          return
         }
       } catch (e) {
-        if (parar) return
-        ativas.delete(colecaoId)
-        setErro((e as Error).message)
+        if (!parar) setErro((e as Error).message)
         return
       }
-      if (!parar) espera = setTimeout(perguntar, 1000)
+      espera = setTimeout(() => perguntar(ingestaoId), 1000)
     }
-    // Sem id, espera antes da primeira releitura para não disparar duas em seguida.
-    espera = setTimeout(perguntar, id ? 0 : 1000)
+    perguntar(id)
     return () => {
       parar = true
       clearTimeout(espera)
     }
-  }, [colecaoId, status, rodada])
+  }, [id])
 
   async function indexar() {
     setErro('')
     setIngestao(null)
     setIniciando(true)
     try {
-      const { ingestao_id } = await api.indexar(colecaoId)
-      ativas.set(colecaoId, ingestao_id)
-      setRodada((n) => n + 1)
-      avisar.current()
+      await api.indexar(colecao.id)
+      avisar.current() // relê a coleção, que passa a ter o ingestao_id
     } catch (e) {
       setErro((e as Error).message)
     } finally {
@@ -67,5 +53,5 @@ export function useIndexacao(colecaoId: string, status: StatusProcessamento, aoM
     }
   }
 
-  return { ingestao, erro, indexar, ocupado: iniciando || status === 'processando' || ingestao?.status === 'processando' }
+  return { ingestao, erro, indexar, ocupado: iniciando || colecao.status === 'processando' || ingestao?.status === 'processando' }
 }

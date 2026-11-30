@@ -1,7 +1,7 @@
 // Implementação real (fetch). Segue docs/api-admin.md; só poderá ser testada na Etapa 7,
 // quando o FastAPI existir. O cliente vem do usuário logado; só a plataforma escolhe.
 import { clienteEscolhido } from './cliente'
-import { ErroApi, type Api } from './tipos'
+import { ErroApi, type Api, type RespostaChat } from './tipos'
 
 const BASE = import.meta.env.VITE_API_URL ?? ''
 
@@ -13,15 +13,16 @@ function consulta(parametros: object) {
   return busca.toString()
 }
 
-async function pedir<T>(rota: string, opcoes: RequestInit = {}): Promise<T> {
+async function chamar(rota: string, opcoes: RequestInit = {}): Promise<Response> {
   let resposta: Response
   try {
     // O token do Supabase (Authorization: Bearer) entra aqui na Etapa 7.
     const cabecalhos = new Headers(opcoes.headers)
     const cliente = clienteEscolhido()
     if (cliente) cabecalhos.set('X-Cliente-Id', cliente)
-    resposta = await fetch(`${BASE}/api/admin${rota}`, { ...opcoes, headers: cabecalhos })
-  } catch {
+    resposta = await fetch(`${BASE}${rota}`, { ...opcoes, headers: cabecalhos })
+  } catch (falha) {
+    if (opcoes.signal?.aborted) throw falha // a pessoa cancelou: não é erro de conexão
     throw new ErroApi('sem_conexao', 'Não foi possível falar com o servidor. Verifique a conexão.')
   }
   if (!resposta.ok) {
@@ -31,7 +32,40 @@ async function pedir<T>(rota: string, opcoes: RequestInit = {}): Promise<T> {
       corpo?.erro?.mensagem ?? `O servidor respondeu com erro ${resposta.status}.`,
     )
   }
+  return resposta
+}
+
+async function pedir<T>(rota: string, opcoes: RequestInit = {}): Promise<T> {
+  const resposta = await chamar(`/api/admin${rota}`, opcoes)
   return resposta.status === 204 ? (undefined as T) : resposta.json()
+}
+
+function lerLinha(linha: string) {
+  try {
+    return JSON.parse(linha)
+  } catch {
+    // Linha cortada no meio: a conexão caiu.
+    throw new ErroApi('resposta_incompleta', 'A resposta foi interrompida. Tente de novo.')
+  }
+}
+
+/** Lê a resposta em streaming: uma linha JSON por vez (ver "Streaming" no contrato). */
+async function lerStreaming(resposta: Response, aoReceber: (texto: string) => void): Promise<RespostaChat> {
+  const leitor = resposta.body!.pipeThrough(new TextDecoderStream()).getReader()
+  let resto = ''
+  for (;;) {
+    const { value, done } = await leitor.read()
+    const linhas = (resto + (value ?? '')).split('\n')
+    resto = done ? '' : (linhas.pop() ?? '')
+    for (const linha of linhas) {
+      if (!linha.trim()) continue
+      const { tipo, ...dados } = lerLinha(linha)
+      if (tipo === 'texto') aoReceber(dados.texto)
+      if (tipo === 'fim') return dados as RespostaChat
+      if (tipo === 'erro') throw new ErroApi(dados.erro.codigo, dados.erro.mensagem)
+    }
+    if (done) throw new ErroApi('resposta_incompleta', 'A resposta foi interrompida. Tente de novo.')
+  }
 }
 
 function comJson(metodo: string, corpo: unknown): RequestInit {
@@ -68,6 +102,12 @@ export const apiReal: Api = {
   trechos: (documentoId, pagina) => pedir(`/documentos/${documentoId}/trechos?${consulta({ pagina })}`),
   conversas: (filtro) => pedir(`/conversas?${consulta(filtro)}`),
   conversa: (id) => pedir(`/conversas/${id}`),
+  assistente: (slug) => pedir(`/assistentes/${encodeURIComponent(slug)}`),
+  salvarAssistente: (slug, config) => pedir(`/assistentes/${encodeURIComponent(slug)}`, comJson('PUT', config)),
+  perguntarTeste: async (p, aoReceber, sinal) => {
+    const opcoes = { ...comJson('POST', { ...p, teste: true }), signal: sinal }
+    return lerStreaming(await chamar('/perguntar', opcoes), aoReceber)
+  },
   relatorioDocumentos: (periodo) => pedir(`/relatorios/documentos?${consulta(periodo)}`),
   relatorioPerguntas: (filtro) => pedir(`/relatorios/perguntas?${consulta(filtro)}`),
 }

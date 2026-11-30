@@ -80,6 +80,8 @@ export interface Colecao {
   trechos: number
   atualizada_em: string | null
   status: StatusProcessamento
+  /** Indexação em andamento; null quando não há. */
+  ingestao_id: string | null
 }
 
 export interface Documento {
@@ -144,6 +146,32 @@ export interface Conversa extends ConversaResumo {
   fontes: Fonte[]
 }
 
+/** Campos que o painel edita. O PUT preserva os demais (ex.: regras_prompt). */
+export interface ConfigAssistente {
+  nome: string
+  boas_vindas: string
+  perguntas_sugeridas: string[]
+  sem_resposta: string
+  cores: { primaria: string; destaque: string }
+  colecoes: string[]
+}
+
+export interface PerguntaTeste {
+  assistente: string
+  /** Vazio na primeira pergunta; a resposta devolve o id. */
+  sessao: string
+  pergunta: string
+}
+
+export interface RespostaChat {
+  resposta: string
+  fontes: Fonte[]
+  encontrou: boolean
+  id_interacao: string
+  sessao: string
+  tempo_ms: number
+}
+
 export interface FiltroConversas extends Periodo {
   filtro?: 'sem_resposta' | 'negativas'
   busca?: string
@@ -178,6 +206,10 @@ export interface Api {
   conversas(filtro: FiltroConversas): Promise<Pagina<ConversaResumo>>
   conversa(id: string): Promise<Conversa>
   relatorioDocumentos(periodo: Periodo): Promise<UsoDocumento[]>
+  assistente(slug: string): Promise<ConfigAssistente>
+  salvarAssistente(slug: string, config: ConfigAssistente): Promise<ConfigAssistente>
+  /** Pergunta da tela Testar (teste = true). `aoReceber` é chamada a cada pedaço de texto. */
+  perguntarTeste(p: PerguntaTeste, aoReceber: (texto: string) => void, sinal: AbortSignal): Promise<RespostaChat>
   relatorioPerguntas(filtro: FiltroPerguntas): Promise<Pagina<PerguntaAgrupada>>
 }
 

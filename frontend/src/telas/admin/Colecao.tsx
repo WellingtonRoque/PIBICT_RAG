@@ -64,7 +64,7 @@ function Conteudo({ colecao, documentos, recarregar }: PropsConteudo) {
   const [enviando, setEnviando] = useState(podeEditar && busca.get('enviar') === '1')
   const [verTrechos, setVerTrechos] = useState<Documento | null>(null)
   const [remover, setRemover] = useState<Documento | null>(null)
-  const { ingestao, erro, indexar, ocupado } = useIndexacao(colecao.id, colecao.status, recarregar)
+  const { ingestao, erro, indexar, ocupado } = useIndexacao(colecao, recarregar)
   const pendentes = documentos.filter((d) => d.status === 'pendente').length
 
   function fecharEnvio() {
