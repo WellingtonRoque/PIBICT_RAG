@@ -4,13 +4,14 @@ import { useSearchParams } from 'react-router'
 import { api, type Periodo, type PerguntaAgrupada, type PontoSerie, type UsoDocumento } from '@/api'
 import { Cabecalho } from '@/components/Cabecalho'
 import { Resultado, Vazio } from '@/components/Estados'
-import { FiltroPeriodo, usePeriodo } from '@/components/FiltroPeriodo'
+import { FiltroPeriodo } from '@/components/FiltroPeriodo'
 import { Paginacao, Tabela, type Coluna } from '@/components/Tabela'
 import { Button } from '@/components/ui/button'
 import { baixarCsv, montarCsv } from '@/lib/csv'
 import { data, dataHora, dinheiro, dinheiroFino, hoje, numero, plural } from '@/lib/formatos'
 import { useSessao } from '@/lib/sessao'
 import { useConsulta } from '@/lib/useConsulta'
+import { usePeriodo } from '@/lib/usePeriodo'
 
 const ABAS = [
   { id: 'dia', texto: 'Por dia' },

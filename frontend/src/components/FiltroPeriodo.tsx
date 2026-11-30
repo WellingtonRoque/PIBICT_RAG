@@ -1,32 +1,9 @@
-import { useSearchParams } from 'react-router'
 import type { Periodo } from '@/api'
 import { Campo, Selecao } from '@/components/Campo'
 import { Input } from '@/components/ui/input'
 import { hoje, somarDias } from '@/lib/formatos'
 
 const ATALHOS = [7, 14, 30]
-const DATA = /^\d{4}-\d{2}-\d{2}$/
-
-/** O período fica na URL (?inicio=&fim=): dá para recarregar, voltar e mandar o link. */
-export function usePeriodo() {
-  const [busca, setBusca] = useSearchParams()
-  const fimHoje = hoje()
-  const inicio = busca.get('inicio') ?? ''
-  const fim = busca.get('fim') ?? ''
-  const valido = DATA.test(inicio) && DATA.test(fim) && inicio <= fim
-  const periodo: Periodo = valido ? { inicio, fim } : { inicio: somarDias(fimHoje, -29), fim: fimHoje }
-
-  function mudar(novo: Periodo) {
-    setBusca((atual) => {
-      const copia = new URLSearchParams(atual)
-      copia.set('inicio', novo.inicio)
-      copia.set('fim', novo.fim)
-      copia.delete('pagina')
-      return copia
-    }, { replace: true })
-  }
-  return { periodo, mudar }
-}
 
 export function FiltroPeriodo({ periodo, mudar }: { periodo: Periodo; mudar: (p: Periodo) => void }) {
   const fimHoje = hoje()
