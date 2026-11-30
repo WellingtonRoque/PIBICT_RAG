@@ -12,13 +12,15 @@ ao Vestibular usando apenas documentos oficiais, sempre indicando a fonte (docum
 | Etapa | Situação |
 |---|---|
 | 1. Ambiente | Concluída (teste real da chave pendente, aguardando a chave da API) |
-| 2. Ingestão e chunking | Próxima |
-| 3 a 8 | A fazer |
+| 2. Ingestão e chunking | Concluída |
+| 3. Teste de embeddings | Parte 1 concluída (código e métricas); comparação pausada, retomada na Etapa 5 |
+| 4. Interface ADM com mock | Em andamento |
+| 5 a 9 | A fazer |
 
 ## Tecnologias
 
 Python 3.12 · PostgreSQL + pgvector no Supabase · API do Claude (SDK `anthropic`) ·
-PyMuPDF · sentence-transformers · FastAPI · React (Vite) no Vercel.
+PyMuPDF · sentence-transformers · FastAPI · React + Vite + TypeScript no Vercel.
 As bibliotecas entram no `requirements.txt` à medida que cada etapa começa.
 
 ## Pré-requisitos
@@ -26,6 +28,7 @@ As bibliotecas entram no `requirements.txt` à medida que cada etapa começa.
 - Windows com Python 3.12 e Git
 - Projeto no Supabase com a extensão `vector` ativada
 - Chave da API do Claude (opcional por enquanto: sem ela, o teste do Claude é pulado)
+- Node.js LTS (front-end)
 - No Windows, **Visual C++ Redistributable x64**, exigido pelo torch (embeddings). Sem ele,
   o torch falha ao carregar com `WinError 126` em `shm.dll`
 
@@ -82,4 +85,5 @@ src/              código do pipeline (ingestão, indexação, recuperação, ge
 avaliacao/        perguntas com gabarito e scripts de métricas
 tests/            testes
 docs/diario.md    diário de desenvolvimento e pendências
+docs/api-admin.md contrato da API do painel de administração
 ```
