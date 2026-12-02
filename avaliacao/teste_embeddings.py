@@ -6,13 +6,18 @@ Para cada modelo:
     3. gera os vetores de todos os trechos da coleção ("indexação", mede o tempo);
     4. para cada pergunta, gera o vetor da pergunta e ordena os trechos por similaridade
        de cosseno (mede o tempo médio por pergunta, com o modelo já carregado);
-    5. calcula Recall@k e MRR@k só com as perguntas que têm resposta nos documentos.
+    5. calcula Recall@k e MRR@k só com as perguntas que têm resposta nos documentos,
+       no total e separados por `categoria` e por `tipo`.
 
-Perguntas sem resposta (documento_esperado vazio) não entram nas métricas: o script só
-mostra a pontuação do melhor trecho, para comparar com a das perguntas que têm resposta.
-Isso vai ajudar na Etapa 5, quando o sistema precisar decidir quando dizer "não sei".
+Formato do YAML de perguntas: uma lista; cada item tem id, categoria, tipo, pergunta e
+esperados (lista de {documento, pagina}). Achar qualquer um dos esperados no top-k conta
+como acerto. Campos extras (ex.: conferir) são ignorados.
 
-A busca aqui é em memória (numpy), sem banco: o banco entra na Etapa 4.
+Perguntas sem resposta (esperados: []) não entram nas métricas: o script só mostra a
+pontuação do melhor trecho, para comparar com a das perguntas que têm resposta. Elas
+ficam guardadas para avaliar a geração (o "não sei") depois.
+
+A busca aqui é em memória (numpy), sem banco: a busca no banco é medida na Etapa 5.
 
 Uso (a partir da raiz do repositório; leva alguns minutos por modelo em CPU):
     .\\.venv\\Scripts\\python -m avaliacao.teste_embeddings
@@ -33,13 +38,20 @@ import sentence_transformers
 import torch
 import yaml
 
-from avaliacao.metricas import lugares_esperados, mrr, posicao_do_primeiro_acerto, recall_at_k
+from avaliacao.metricas import (
+    lugares_esperados,
+    metricas_por_grupo,
+    mrr,
+    posicao_do_primeiro_acerto,
+    recall_at_k,
+)
 from src.embeddings import MODELOS, contar_tokens, gerar_embeddings, limite_tokens
 from src.ingestao import PASTA_PROCESSADA, SOBREPOSICAO, TAMANHO_TRECHO
 
 ARQUIVO_PERGUNTAS = Path("avaliacao/perguntas_embeddings.yaml")
 PASTA_RESULTADOS = Path("avaliacao/resultados")
 K = 5  # o sistema devolve os 5 trechos mais parecidos (top-5)
+GRUPOS = ("categoria", "tipo")  # campos usados para separar os resultados
 
 
 class ErroPerguntas(Exception):
@@ -63,24 +75,36 @@ def separar_perguntas(perguntas, documentos_validos):
     """Separa as perguntas em três grupos e confere o preenchimento.
 
     Devolve (com_resposta, sem_resposta, nao_preenchidas):
-      - com_resposta: têm documento_esperado; entram no Recall e no MRR;
-      - sem_resposta: pergunta preenchida e documento_esperado vazio; ficam à parte;
+      - com_resposta: `esperados` com pelo menos um lugar; entram no Recall e no MRR;
+      - sem_resposta: pergunta preenchida e `esperados: []`; ficam à parte;
       - nao_preenchidas: ids das perguntas com o texto vazio (ainda do modelo); ignoradas.
 
-    Falha (ErroPerguntas) se um documento não existir na coleção (erro de digitação)
-    ou se a página esperada não for um número inteiro.
+    Falha (ErroPerguntas) se: um id se repetir; faltar categoria ou tipo; faltar o campo
+    esperados (para não confundir "esqueci de preencher" com "não tem resposta"); um
+    documento não existir na coleção (erro de digitação); ou a página não for um inteiro.
     """
     com_resposta, sem_resposta, nao_preenchidas = [], [], []
+    ids_vistos = set()
     for pergunta in perguntas:
         ident = pergunta.get("id", "?")
+        if ident in ids_vistos:
+            raise ErroPerguntas(f"{ident}: id repetido.")
+        ids_vistos.add(ident)
+
         if not pergunta.get("pergunta"):
             nao_preenchidas.append(ident)
             continue
-        if not pergunta.get("documento_esperado"):
+        for campo in GRUPOS:
+            if not pergunta.get(campo):
+                raise ErroPerguntas(f"{ident}: falta o campo {campo!r}.")
+        if not isinstance(pergunta.get("esperados"), list):
+            raise ErroPerguntas(f"{ident}: 'esperados' deve ser uma lista (vazia se não houver resposta).")
+        if not pergunta["esperados"]:
             sem_resposta.append(pergunta)
             continue
 
-        for documento, pagina in lugares_esperados(pergunta):
+        for esperado in pergunta["esperados"]:
+            documento, pagina = esperado.get("documento"), esperado.get("pagina")
             if documento not in documentos_validos:
                 raise ErroPerguntas(f"{ident}: documento {documento!r} não existe na coleção.")
             # bool é um tipo de int em Python; por isso é excluído explicitamente.
@@ -92,12 +116,12 @@ def separar_perguntas(perguntas, documentos_validos):
 
 
 def carregar_perguntas(caminho, documentos_validos):
-    """Lê o YAML de perguntas e devolve os três grupos de separar_perguntas()."""
+    """Lê o YAML de perguntas (uma lista) e devolve os três grupos de separar_perguntas()."""
     with open(caminho, encoding="utf-8") as arquivo:
-        dados = yaml.safe_load(arquivo) or {}
-    com_resposta, sem_resposta, nao_preenchidas = separar_perguntas(
-        dados.get("perguntas") or [], documentos_validos
-    )
+        dados = yaml.safe_load(arquivo) or []
+    if not isinstance(dados, list):
+        raise ErroPerguntas(f"{caminho} deve ser uma lista de perguntas (formato novo).")
+    com_resposta, sem_resposta, nao_preenchidas = separar_perguntas(dados, documentos_validos)
     if not com_resposta:
         raise ErroPerguntas(f"{caminho} não tem nenhuma pergunta com resposta preenchida.")
     return com_resposta, sem_resposta, nao_preenchidas
@@ -162,8 +186,10 @@ def avaliar_modelo(modelo, trechos, com_resposta, sem_resposta, k=K):
         posicoes.append(posicao)
         detalhes.append({
             "id": pergunta["id"],
+            "categoria": pergunta["categoria"],
+            "tipo": pergunta["tipo"],
             "pergunta": pergunta["pergunta"],
-            "esperado": lugares_esperados(pergunta),
+            "esperados": lugares_esperados(pergunta),
             "posicao_primeiro_acerto": posicao,
             "top_k": [resumo_trecho(trechos[i], p) for i, p in ranking],
         })
@@ -175,6 +201,8 @@ def avaliar_modelo(modelo, trechos, com_resposta, sem_resposta, k=K):
         i, pontuacao = ranking[0]
         detalhes_sem_resposta.append({
             "id": pergunta["id"],
+            "categoria": pergunta["categoria"],
+            "tipo": pergunta["tipo"],
             "pergunta": pergunta["pergunta"],
             "melhor_trecho": resumo_trecho(trechos[i], pontuacao),
         })
@@ -196,6 +224,14 @@ def avaliar_modelo(modelo, trechos, com_resposta, sem_resposta, k=K):
         "tempo_medio_pergunta_ms": round(1000 * statistics.mean(tempos_pergunta)),
         f"recall_at_{k}": round(recall_at_k(posicoes), 4),
         f"mrr_at_{k}": round(mrr(posicoes), 4),
+        # Mesmas métricas separadas por categoria e por tipo de pergunta.
+        "por_grupo": {
+            campo: {
+                grupo: {"n": m["n"], "recall": round(m["recall"], 4), "mrr": round(m["mrr"], 4)}
+                for grupo, m in metricas_por_grupo(com_resposta, posicoes, campo).items()
+            }
+            for campo in GRUPOS
+        },
         # Pontuação do 1º trecho nas perguntas com resposta, para comparar com as sem resposta.
         "pontuacao_top1_com_resposta_media": round(
             statistics.mean(d["top_k"][0]["pontuacao"] for d in detalhes), 4
@@ -221,15 +257,26 @@ def imprimir_resultados(resultados, n_com, n_sem, nao_preenchidas, k=K):
     print(f"\nPerguntas: {n_com} com resposta (entram nas métricas), {n_sem} sem resposta (à parte)")
     if nao_preenchidas:
         print(f"Ignoradas por estarem vazias: {', '.join(nao_preenchidas)}")
-    if n_com < 20:
-        print(f"AVISO: só {n_com} pergunta(s) com resposta; o resultado ainda não é conclusivo.")
-
     print(f"\n{'Modelo':<24}{'Recall@' + str(k):>10}{'MRR@' + str(k):>8}"
           f"{'Carga (s)':>11}{'Indexação (s)':>15}{'Pergunta (ms)':>15}{'Cortados':>10}")
     for r in resultados:
         print(f"{r['modelo']:<24}{r[f'recall_at_{k}']:>10.3f}{r[f'mrr_at_{k}']:>8.3f}"
               f"{r['tempo_carga_s']:>11.1f}{r['tempo_indexacao_s']:>15.1f}"
               f"{r['tempo_medio_pergunta_ms']:>15}{r['percentual_cortados']:>9.0f}%")
+
+    # Por grupo: uma linha por grupo, com Recall/MRR de cada modelo lado a lado.
+    for campo in GRUPOS:
+        print(f"\nPor {campo} (Recall@{k} / MRR@{k}; n = nº de perguntas):")
+        grupos = resultados[0]["por_grupo"][campo]
+        cabecalho = "".join(f"{r['modelo']:>22}" for r in resultados)
+        print(f"  {campo:<16}{'n':>3}{cabecalho}")
+        for grupo, m in grupos.items():
+            colunas = "".join(
+                f"{r['por_grupo'][campo][grupo]['recall']:>14.2f} / "
+                f"{r['por_grupo'][campo][grupo]['mrr']:<5.2f}"
+                for r in resultados
+            )
+            print(f"  {grupo:<16}{m['n']:>3}{colunas}")
 
     print()
     for r in resultados:
