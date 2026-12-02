@@ -69,6 +69,7 @@ PIBICT_RAG/              (raiz do repositório)
 ├── src/
 │   ├── ingestao.py      PDF → trechos com documento, página e posição (por coleção)
 │   ├── embeddings.py    gerar_embeddings(): única porta de entrada para o modelo de embedding
+│   ├── banco.py         conexão como rag_app; define o cliente (app.cliente_id) em cada transação
 │   ├── indexacao.py     trechos → embeddings → pgvector; registra a ingestão
 │   ├── assistentes.py   lê assistentes/<slug>.yaml, valida e grava na tabela assistentes
 │   ├── recuperacao.py   pergunta → top-5 trechos, densa e híbrida (escrito pelo bolsista)
@@ -127,12 +128,13 @@ trechos      (id, documento_id, cliente_id, colecao_id, pagina, pagina_fim, posi
               metadados JSONB, embedding vector, texto_busca tsvector)
 assistentes  (id, cliente_id, slug, config JSONB)
 assistente_colecoes (assistente_id, colecao_id, cliente_id)
-sessoes      (id, assistente_id, criada_em)
-interacoes   (id, sessao_id, cliente_id, pergunta (mascarada), resposta, fontes, tempos,
-              tokens_entrada, tokens_saida, custo_estimado, encontrou, util, categoria,
-              teste)
+sessoes      (id, assistente_id, cliente_id, criada_em)
+interacoes   (id, sessao_id, cliente_id, criada_em, pergunta (mascarada), resposta, fontes,
+              tempo_recuperacao_ms, tempo_geracao_ms, tempo_total_ms, tokens_entrada,
+              tokens_saida, custo_estimado, encontrou, util, categoria, teste,
+              pontuacoes_busca, modelo, versao_prompt)
 ingestoes    (id, colecao_id, cliente_id, inicio, fim, status, progresso, avisos JSONB,
-              documentos, trechos, tempo, custo_estimado)
+              documentos, trechos, tempo_s, custo_estimado)
 ```
 
 - Um assistente pode usar várias coleções (ex.: `vestibular-2027-1`, que muda a cada
@@ -193,9 +195,9 @@ conferidos. O custo é gravado em R$, já convertido, no momento da interação.
 
 ## Campos de log (a validar com o projeto da Jasmine)
 
-Os logs ficam na tabela `interacoes` (ver "Modelo de dados"). Além dos campos de lá,
-continuam previstos: `data_hora`, `pontuacoes_busca`, `tempo_recuperacao_ms`,
-`tempo_geracao_ms`, `modelo`, `versao_prompt`. `categoria` é preenchida na análise;
+Os logs ficam na tabela `interacoes` (ver "Modelo de dados"), que já inclui
+`pontuacoes_busca`, os tempos separados, `modelo` e `versao_prompt`; a data e hora é
+`criada_em`. `categoria` é preenchida na análise;
 `util` vem do 👍/👎 (opcional).
 
 ## Contrato da API

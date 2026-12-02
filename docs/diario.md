@@ -17,6 +17,9 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
       Pergunta sem resposta nos documentos: deixar `documento_esperado` vazio. Depois, rodar
       `.\.venv\Scripts\python -m avaliacao.teste_embeddings` (~10 min em CPU), commitar o JSON
       de `avaliacao/resultados/` e escolher o modelo.
+- [ ] **Etapa 7:** ligar `usuarios.id` aos usuários do Supabase Auth (chave estrangeira para
+      `auth.users`). Na Etapa 5 ficou sem essa ligação, para o teste de isolamento poder criar
+      usuários fictícios.
 - [ ] **Antes da Etapa 9 (avaliação):** gerar `requirements-lock.txt` com `pip freeze`, para fixar também
       as dependências indiretas.
 - [x] **PC de casa:** o histórico do Git foi reescrito em 25/11/2026. Não usar `git pull` no
