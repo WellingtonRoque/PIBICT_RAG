@@ -79,3 +79,16 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
   do E5 ficam muito próximas (0,83–0,85), inclusive na pergunta sem resposta, o que pode dificultar
   o "não sei" por limiar.
 - **O que deu errado:** nada bloqueante. O download dos dois modelos (~4,4 GB) levou ~7 min.
+
+## Etapa 4 — Interface ADM com mock (30/11/2026)
+
+- **Feito:** painel `/admin` completo com dados fictícios (Login simulado, Painel, Base de
+  conhecimento, Conversas, Relatórios, Assistente e Testar), três papéis, dois clientes fictícios
+  e o contrato da API em `docs/api-admin.md` (com resposta em streaming NDJSON).
+- **Como funciona:** as telas só falam com a API pela camada `frontend/src/api/`, que tem o mock
+  e o real com as mesmas funções (`VITE_USE_MOCK` escolhe); Painel e Relatórios são calculados
+  da mesma lista de conversas, então os números batem.
+- **Decisões:** custo em R$ só para o papel plataforma; seletor de cliente conferido no servidor;
+  perguntas da tela Testar fora das métricas; nome neutro no cliente fictício.
+- **O que deu errado:** um streaming cortado no meio mostrava um erro genérico, e a variação do
+  painel comparava o dia atual (parcial) com dias inteiros. Os dois foram corrigidos.
