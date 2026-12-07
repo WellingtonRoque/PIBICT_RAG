@@ -103,7 +103,9 @@ create table documentos (
     foreign key (colecao_id, cliente_id) references colecoes (id, cliente_id),
     unique (colecao_id, arquivo),
     -- alvo da chave de trechos: garante que o trecho é da mesma coleção do documento
-    unique (id, colecao_id, cliente_id)
+    unique (id, colecao_id, cliente_id),
+    -- o mesmo PDF (mesmo conteúdo) não entra duas vezes na coleção, nem com outro nome
+    constraint documentos_colecao_hash_key unique (colecao_id, hash_arquivo)
 );
 
 -- vector(1024): BGE-M3 e multilingual-E5-large geram vetores de 1024 dimensões.

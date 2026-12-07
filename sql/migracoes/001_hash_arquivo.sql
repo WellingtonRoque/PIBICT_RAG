@@ -20,4 +20,6 @@ alter table documentos
     add column hash_arquivo text not null
     check (hash_arquivo ~ '^[0-9a-f]{64}$');
 
+alter table documentos
+    add constraint documentos_colecao_hash_key unique (colecao_id, hash_arquivo);
 commit;
