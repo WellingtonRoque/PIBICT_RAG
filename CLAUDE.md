@@ -31,8 +31,11 @@ mas nunca à custa do entendimento.
 - Trabalhe em passos pequenos: um módulo ou função por vez.
 - Depois de cada mudança, explique em português simples o que foi feito e por quê.
 - Prefira código simples e legível a soluções "espertas". Comente o que não for óbvio.
-- `src/recuperacao.py` e o prompt de `src/geracao.py` são escritos pelo bolsista:
-  não os escreva sem pedido explícito; ajude explicando e revisando.
+- O prompt de `src/geracao.py` é escrito pelo bolsista: não o escreva sem pedido explícito;
+  ajude explicando e revisando.
+- `src/recuperacao.py` é escrito pelo Claude Code com explicação: antes de cada parte, dizer
+  em poucas linhas o que ela faz e por quê; no fim, mostrar a consulta SQL de cada busca,
+  comentada.
 - Não introduza bibliotecas ou tecnologias fora da stack abaixo sem perguntar.
 - Não faça alterações destrutivas (apagar dados, recriar o banco) sem pedir. Para Git,
   valem as regras da seção "Regras de Git": você só orienta, o bolsista executa.
@@ -72,7 +75,7 @@ PIBICT_RAG/              (raiz do repositório)
 │   ├── banco.py         conexão como rag_app; define o cliente (app.cliente_id) em cada transação
 │   ├── indexacao.py     trechos → embeddings → pgvector; registra a ingestão
 │   ├── assistentes.py   lê assistentes/<slug>.yaml, valida e grava na tabela assistentes
-│   ├── recuperacao.py   pergunta → top-5 trechos, densa e híbrida (escrito pelo bolsista)
+│   ├── recuperacao.py   pergunta → top-5 trechos, densa e híbrida (Claude Code, com explicação)
 │   ├── geracao.py       pergunta + trechos → resposta com fontes; modo sem recuperação (Cenário A)
 │   ├── logs.py          registro anonimizado das interações, com tokens e custo
 │   └── api.py           FastAPI, orquestra tudo
