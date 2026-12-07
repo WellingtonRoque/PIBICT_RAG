@@ -87,6 +87,9 @@ create table documentos (
     cliente_id     uuid not null,
     titulo         text not null,
     arquivo        text not null,
+    -- SHA-256 do PDF (64 caracteres hexadecimais): mostra se o arquivo mudou desde a
+    -- última indexação e prova qual versão do PDF foi usada no experimento.
+    hash_arquivo   text not null check (hash_arquivo ~ '^[0-9a-f]{64}$'),
     fonte_url      text,
     baixado_em     date,
     paginas        integer,
