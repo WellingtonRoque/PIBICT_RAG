@@ -35,7 +35,8 @@
   pergunta: Fiz o Enem, ele ajuda na minha nota? Vale de qual ano?
   esperados:
     - {documento: manual-candidato-2027-1.pdf, pagina: 7}
-    - {documento: portaria-5304-2026-normas.pdf, pagina: 5, conferir: true}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 5}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 52}
 
 - id: p06
   categoria: prova
@@ -43,7 +44,7 @@
   pergunta: Que horas tenho que chegar no local da prova?
   esperados:
     - {documento: manual-candidato-2027-1.pdf, pagina: 9}
-    - {documento: portaria-5304-2026-normas.pdf, pagina: 14, conferir: true}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 14}
 
 - id: p07
   categoria: prova
@@ -66,7 +67,7 @@
   tipo: direta
   pergunta: Roubaram minha carteira com o RG, ainda consigo fazer a prova?
   esperados:
-    - {documento: manual-candidato-2027-1.pdf, pagina: 9, conferir: true}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 10}
     - {documento: portaria-5304-2026-normas.pdf, pagina: 15}
 
 - id: p10
@@ -98,7 +99,7 @@
   pergunta: Tenho TDAH, posso concorrer às vagas reservadas para pessoas com deficiência?
   esperados:
     - {documento: manual-candidato-2027-1.pdf, pagina: 8}
-    - {documento: portaria-5304-2026-normas.pdf, pagina: 12, conferir: true}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 12}
 
 - id: p14
   categoria: pcd
@@ -130,7 +131,8 @@
   pergunta: E se o curso que eu escolhi não abrir turma, perco a vaga?
   esperados:
     - {documento: portaria-5304-2026-normas.pdf, pagina: 7}
-    - {documento: manual-candidato-2027-1.pdf, pagina: 5, conferir: true}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 5}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 12}
 
 - id: p18
   categoria: taxa
