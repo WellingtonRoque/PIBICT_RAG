@@ -11,15 +11,20 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
       Até lá, o critério de pronto da Etapa 1 ("banco + Claude") está parcial.
 - [x] **Etapa 2:** `src/ingestao.py` deve criar `data/processed/` se a pasta não existir
       (ela não é versionada). Feito em 26/11/2026 (`mkdir(parents=True, exist_ok=True)`).
-- [ ] **Etapa 3 (pausada em 30/11/2026, retomada na Etapa 5):** versionar o
-      `avaliacao/perguntas_embeddings.yaml` (a p01 está pronta, mas o arquivo ainda não está no
-      repositório) e escrever as perguntas p02 a p20, conferindo a página no PDF.
-      Pergunta sem resposta nos documentos: deixar `documento_esperado` vazio. Depois, rodar
-      `.\.venv\Scripts\python -m avaliacao.teste_embeddings` (~10 min em CPU), commitar o JSON
-      de `avaliacao/resultados/` e escolher o modelo.
+- [ ] **Etapa 3 (retomada na Etapa 5):** as 20 perguntas estão escritas e versionadas
+      (02/12/2026, formato com `esperados`). Falta rodar no PC de casa
+      `.\.venv\Scripts\python -m avaliacao.teste_embeddings` (~12 a 15 min em CPU), commitar o
+      JSON de `avaliacao/resultados/` e escolher o modelo. No PC da Fatec o torch não carrega
+      (falta o Visual C++ Redistributable x64).
 - [ ] **Etapa 7:** ligar `usuarios.id` aos usuários do Supabase Auth (chave estrangeira para
       `auth.users`). Na Etapa 5 ficou sem essa ligação, para o teste de isolamento poder criar
       usuários fictícios.
+- [ ] **Etapa 7:** função para o papel `plataforma` listar os clientes (com a RLS, o `rag_app` só
+      enxerga o cliente da transação; precisa de uma função `security definer` como as de
+      `sql/esquema.sql`, com `search_path` fixo e `EXECUTE` só para o `rag_app`).
+- [ ] **Etapa 7 (e toda tabela nova):** repetir em cada tabela nova o que o `sql/esquema.sql` faz
+      nas atuais: `enable` e `force row level security`, a política `isolamento`, o `grant` para o
+      `rag_app` e o `revoke` de `anon` e `authenticated`.
 - [ ] **Antes da Etapa 9 (avaliação):** gerar `requirements-lock.txt` com `pip freeze`, para fixar também
       as dependências indiretas.
 - [x] **PC de casa:** o histórico do Git foi reescrito em 25/11/2026. Não usar `git pull` no
