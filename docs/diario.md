@@ -19,6 +19,8 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
 - [ ] **Etapa 5, passo 4 (indexação):** se o mesmo PDF vier com outro nome na coleção
       (mesmo `hash_arquivo`, bloqueado por `documentos_colecao_hash_key`), conferir o hash antes
       de gravar e mostrar um aviso claro com os dois nomes, em vez do erro do banco.
+      Decidido em 07/12/2026: o PDF repetido é pulado com aviso (também em `ingestoes.avisos`) e o
+      resto da coleção é indexado.
 - [ ] **Etapa 7:** ligar `usuarios.id` aos usuários do Supabase Auth (chave estrangeira para
       `auth.users`). Na Etapa 5 ficou sem essa ligação, para o teste de isolamento poder criar
       usuários fictícios.
