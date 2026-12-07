@@ -16,6 +16,9 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
       `.\.venv\Scripts\python -m avaliacao.teste_embeddings` (~12 a 15 min em CPU), commitar o
       JSON de `avaliacao/resultados/` e escolher o modelo. No PC da Fatec o torch não carrega
       (falta o Visual C++ Redistributable x64).
+- [ ] **Etapa 5, passo 4 (indexação):** se o mesmo PDF vier com outro nome na coleção
+      (mesmo `hash_arquivo`, bloqueado por `documentos_colecao_hash_key`), conferir o hash antes
+      de gravar e mostrar um aviso claro com os dois nomes, em vez do erro do banco.
 - [ ] **Etapa 7:** ligar `usuarios.id` aos usuários do Supabase Auth (chave estrangeira para
       `auth.users`). Na Etapa 5 ficou sem essa ligação, para o teste de isolamento poder criar
       usuários fictícios.
