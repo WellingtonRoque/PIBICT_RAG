@@ -324,6 +324,11 @@ $$;
 grant usage on schema public to rag_app;
 grant select, insert, update, delete on all tables in schema public to rag_app;
 
+-- No Supabase, o pgvector fica no schema "extensions": o rag_app precisa poder usá-lo
+-- e procurar nele, senão o tipo vector e o operador <=> "não existem" para ele.
+grant usage on schema extensions to rag_app;
+alter role rag_app set search_path = public, extensions;
+
 -- O Supabase dá acesso automático às tabelas de "public" para os papéis da API web
 -- dele (anon e authenticated). Não usamos essa API: retiramos o acesso.
 revoke all on all tables in schema public from anon, authenticated;
