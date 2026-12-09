@@ -34,6 +34,8 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
 - [ ] **Etapa 7 (e toda tabela nova):** repetir em cada tabela nova o que o `sql/esquema.sql` faz
       nas atuais: `enable` e `force row level security`, a política `isolamento`, o `grant` para o
       `rag_app` e o `revoke` de `anon` e `authenticated`.
+- [ ] **Antes do piloto:** colocar o contato real na mensagem de "sem resposta" do assistente
+      `vestibular-fatec-indaiatuba` (o seed de 09/12/2026 usa "contato a definir").
 - [ ] **Antes da Etapa 9 (avaliação):** gerar `requirements-lock.txt` com `pip freeze`, para fixar também
       as dependências indiretas.
 - [x] **PC de casa:** o histórico do Git foi reescrito em 25/11/2026. Não usar `git pull` no
