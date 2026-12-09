@@ -11,11 +11,11 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
       Até lá, o critério de pronto da Etapa 1 ("banco + Claude") está parcial.
 - [x] **Etapa 2:** `src/ingestao.py` deve criar `data/processed/` se a pasta não existir
       (ela não é versionada). Feito em 26/11/2026 (`mkdir(parents=True, exist_ok=True)`).
-- [ ] **Etapa 3 (retomada na Etapa 5):** as 20 perguntas estão escritas e versionadas
-      (02/12/2026, formato com `esperados`). Falta rodar no PC de casa
-      `.\.venv\Scripts\python -m avaliacao.teste_embeddings` (~12 a 15 min em CPU), commitar o
-      JSON de `avaliacao/resultados/` e escolher o modelo. No PC da Fatec o torch não carrega
-      (falta o Visual C++ Redistributable x64).
+- [x] **Etapa 3 (retomada na Etapa 5):** comparação rodada no PC de casa em 09/12/2026 com as
+      20 perguntas; escolha provisória: BGE-M3 (ver "Etapa 3 — resultado"). No PC da Fatec o
+      torch não carrega (falta o Visual C++ Redistributable x64).
+- [ ] **Reavaliar o modelo de embedding** (BGE-M3 × E5) com um conjunto maior de perguntas,
+      com mais perguntas de conflito (regra alterada por portaria posterior) e de múltiplos lugares.
 - [ ] **Etapa 5, passo 4 (indexação):** se o mesmo PDF vier com outro nome na coleção
       (mesmo `hash_arquivo`, bloqueado por `documentos_colecao_hash_key`), conferir o hash antes
       de gravar e mostrar um aviso claro com os dois nomes, em vez do erro do banco.
@@ -27,6 +27,10 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
 - [ ] **Etapa 7:** função para o papel `plataforma` listar os clientes (com a RLS, o `rag_app` só
       enxerga o cliente da transação; precisa de uma função `security definer` como as de
       `sql/esquema.sql`, com `search_path` fixo e `EXECUTE` só para o `rag_app`).
+- [ ] **Etapa 7:** criar e editar clientes pela plataforma: endpoint `POST /plataforma/clientes`
+      no contrato (`docs/api-admin.md`) e tela "Novo cliente" no mock. O `sql/dados_iniciais.sql`
+      é só o seed inicial (09/12/2026); em produção, clientes, coleções e assistentes são criados
+      pela plataforma, e a indexação é chamada pela API usando a mesma `indexar_colecao()`.
 - [ ] **Etapa 7 (e toda tabela nova):** repetir em cada tabela nova o que o `sql/esquema.sql` faz
       nas atuais: `enable` e `force row level security`, a política `isolamento`, o `grant` para o
       `rag_app` e o `revoke` de `anon` e `authenticated`.
@@ -92,6 +96,36 @@ A seção "Pendências" fica no topo e é atualizada sempre que algo é resolvid
   do E5 ficam muito próximas (0,83–0,85), inclusive na pergunta sem resposta, o que pode dificultar
   o "não sei" por limiar.
 - **O que deu errado:** nada bloqueante. O download dos dois modelos (~4,4 GB) levou ~7 min.
+
+## Etapa 3 — resultado da comparação (09/12/2026, retomada na Etapa 5)
+
+Rodada no PC de casa (CPU AMD, 4 threads, torch 2.15.0+cpu) com as 20 perguntas: 18 com resposta
+e 2 sem resposta (p19, p20). Resultado em
+`avaliacao/resultados/embeddings_vestibular-2027-1_2026-12-09_1528.json`.
+
+| Modelo | Recall@5 | MRR@5 | Indexação (86 trechos) | Por pergunta | Trechos cortados |
+|---|---|---|---|---|---|
+| bge-m3 | 0,889 (16/18) | 0,615 | 408 s | 273 ms | 0% |
+| multilingual-e5-large | 0,833 (15/18) | 0,557 | 370 s | 291 ms | 93% |
+
+| Tipo | n | bge-m3 | multilingual-e5-large |
+|---|---|---|---|
+| direta | 14 | 0,93 / 0,67 | 0,86 / 0,59 |
+| conflito | 3 | 0,67 / 0,44 | 1,00 / 0,61 |
+| multipla | 1 | 1,00 / 0,33 | 0,00 / 0,00 |
+
+(Recall@5 / MRR@5 por tipo.)
+
+- **Escolha provisória: BGE-M3**, a reavaliar com um conjunto maior de perguntas (ver Pendências).
+  A diferença geral é de uma pergunta (16 × 15 acertos em 18), pequena demais para ser conclusiva.
+- **Corte do E5:** com trechos de 400 palavras, o E5 corta 80 de 86 trechos (93%), porque lê no
+  máximo 512 tokens; o BGE-M3 lê todos inteiros (limite de 8192).
+- **E5 melhor nas perguntas de conflito** (3/3 × 2/3): o BGE-M3 errou a p01, devolvendo o prazo
+  original da Portaria 5304 em vez da prorrogação da 5579.
+- **Limiar de pontuação não separa as perguntas sem resposta:** no E5, as sem resposta (0,835 e
+  0,837) pontuam quase igual à média das com resposta (0,844); no BGE-M3 há diferença (0,543 e
+  0,558 × média 0,617), mas a p03 acertou com 0,537. O "não sei" não pode depender só de um limiar.
+- Erros: os dois erraram a p17; o BGE-M3 também a p01, e o E5 também a p04 e a p18.
 
 ## Etapa 4 — Interface ADM com mock (30/11/2026)
 
