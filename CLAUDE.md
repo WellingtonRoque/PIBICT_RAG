@@ -40,8 +40,9 @@ mas nunca à custa do entendimento.
 - Não faça alterações destrutivas (apagar dados, recriar o banco) sem pedir. Para Git,
   valem as regras da seção "Regras de Git": você só orienta, o bolsista executa.
 - Não afirme que algo funciona sem ter executado e mostrado o resultado.
-- Ao final de cada etapa, sugira 3 a 4 linhas para o diário de desenvolvimento
-  (`docs/diario.md`): o que foi feito, como funciona, o que deu errado.
+- Ao concluir cada passo, atualize o `docs/diario.md` com a data, o que foi feito, as
+  decisões tomadas e o motivo de cada uma, os números obtidos e as pendências. Não
+  registre o que não foi executado.
 
 ## Stack decidida (não alterar sem aprovação)
 
@@ -390,4 +391,4 @@ Regras:
 Explicações durante a sessão também devem ser curtas (até ~5 linhas) e em linguagem
 simples. Dê mais detalhes só quando o bolsista pedir.
 
-As linhas do diário de desenvolvimento são sugeridas à parte, só ao fim de cada etapa.
+O diário (`docs/diario.md`) é atualizado ao concluir cada passo (ver "Modo de trabalho").
