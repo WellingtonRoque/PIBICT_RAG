@@ -344,6 +344,15 @@ razões para a busca híbrida: a busca densa (BGE-M3) aproxima essas formas pelo
 Também conferido: uma pergunta só com palavras vazias ("de a o") vira consulta vazia (`''`), e
 "o que é isso?" vira só `'é'`.
 
+### Fechamento — README (09/12/2026)
+
+- **Feito:** `README.md` com a situação das etapas, o `DATABASE_URL_APP`, a ordem do banco
+  (`esquema.sql`, senha do `rag_app`, migrações só para bancos antigos, `dados_iniciais.sql`),
+  ingestão, indexação, as duas avaliações e os testes.
+- **Decisão e motivo:** as migrações ficam documentadas como "só para bancos criados antes de
+  07/12/2026", porque o `esquema.sql` atual já traz as duas mudanças (num banco novo, a 001 dá
+  erro). A senha do `rag_app` é definida no SQL Editor e nunca salva em arquivo versionado.
+
 ### Decisões gerais da Etapa 5
 
 - **Busca por palavra com "OU":** com "E", o trecho precisa ter todas as palavras da pergunta, e
