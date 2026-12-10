@@ -1,0 +1,2208 @@
+{
+  "data_hora": "2026-12-09T15:28:24",
+  "colecao": "vestibular-2027-1",
+  "k": 5,
+  "chunking": {
+    "tamanho_palavras": 400,
+    "sobreposicao": 0.15
+  },
+  "perguntas_com_resposta": 18,
+  "perguntas_sem_resposta": 2,
+  "ambiente": {
+    "python": "3.12.10",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cpu",
+    "processador": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "threads_cpu": 4
+  },
+  "resultados": [
+    {
+      "modelo": "bge-m3",
+      "nome_hf": "BAAI/bge-m3",
+      "dimensao": 1024,
+      "limite_tokens": 8192,
+      "tokens_por_trecho": {
+        "min": 142,
+        "mediana": 625.0,
+        "max": 837
+      },
+      "trechos_cortados": 0,
+      "trechos_total": 86,
+      "percentual_cortados": 0.0,
+      "tempo_carga_s": 4.4,
+      "tempo_indexacao_s": 408.1,
+      "tempo_medio_pergunta_ms": 273,
+      "recall_at_5": 0.8889,
+      "mrr_at_5": 0.6148,
+      "por_grupo": {
+        "categoria": {
+          "cursos": {
+            "n": 1,
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "inscricao": {
+            "n": 3,
+            "recall": 1.0,
+            "mrr": 0.7333
+          },
+          "isencao": {
+            "n": 2,
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "matricula": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 0.5
+          },
+          "nota": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 0.2
+          },
+          "pcd": {
+            "n": 2,
+            "recall": 1.0,
+            "mrr": 0.4167
+          },
+          "prova": {
+            "n": 4,
+            "recall": 1.0,
+            "mrr": 0.875
+          },
+          "resultado": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "taxa": {
+            "n": 3,
+            "recall": 0.6667,
+            "mrr": 0.2778
+          }
+        },
+        "tipo": {
+          "conflito": {
+            "n": 3,
+            "recall": 0.6667,
+            "mrr": 0.4444
+          },
+          "direta": {
+            "n": 14,
+            "recall": 0.9286,
+            "mrr": 0.6714
+          },
+          "multipla": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 0.3333
+          }
+        }
+      },
+      "pontuacao_top1_com_resposta_media": 0.6167,
+      "perguntas": [
+        {
+          "id": "p01",
+          "categoria": "taxa",
+          "tipo": "conflito",
+          "pergunta": "Até quando posso pagar a taxa de inscrição?",
+          "esperados": [
+            [
+              "portaria-5579-2026-prorrogacao-taxa.pdf",
+              1
+            ]
+          ],
+          "posicao_primeiro_acerto": null,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.6671
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.6658
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.6616
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.6604
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.657
+            }
+          ]
+        },
+        {
+          "id": "p02",
+          "categoria": "taxa",
+          "tipo": "direta",
+          "pergunta": "Quanto custa para se inscrever no vestibular?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              9
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.6062
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.5961
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.5856
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.5712
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.5697
+            }
+          ]
+        },
+        {
+          "id": "p03",
+          "categoria": "inscricao",
+          "tipo": "conflito",
+          "pergunta": "Ainda dá tempo de me inscrever? Qual foi o último dia?",
+          "esperados": [
+            [
+              "portaria-5541-2026-prorrogacao-inscricoes.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              6
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 5,
+              "pagina_fim": 7,
+              "posicao": 2,
+              "pontuacao": 0.5375
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.5309
+            },
+            {
+              "documento": "portaria-5579-2026-prorrogacao-taxa.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.5187
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.5144
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 19,
+              "pagina_fim": 20,
+              "posicao": 20,
+              "pontuacao": 0.5115
+            }
+          ]
+        },
+        {
+          "id": "p04",
+          "categoria": "inscricao",
+          "tipo": "direta",
+          "pergunta": "Consigo tentar mais de um curso no mesmo vestibular?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              4
+            ]
+          ],
+          "posicao_primeiro_acerto": 5,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 27,
+              "pagina_fim": 28,
+              "posicao": 29,
+              "pontuacao": 0.5894
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.5665
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 4,
+              "pagina_fim": 5,
+              "posicao": 1,
+              "pontuacao": 0.5603
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 19,
+              "pagina_fim": 20,
+              "posicao": 20,
+              "pontuacao": 0.5511
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 2,
+              "pagina_fim": 4,
+              "posicao": 2,
+              "pontuacao": 0.5476
+            }
+          ]
+        },
+        {
+          "id": "p05",
+          "categoria": "inscricao",
+          "tipo": "direta",
+          "pergunta": "Fiz o Enem, ele ajuda na minha nota? Vale de qual ano?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              5
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              52
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.5745
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 52,
+              "pagina_fim": 53,
+              "posicao": 46,
+              "pontuacao": 0.5449
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 7,
+              "pontuacao": 0.541
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 51,
+              "pagina_fim": 52,
+              "posicao": 45,
+              "pontuacao": 0.5309
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.5223
+            }
+          ]
+        },
+        {
+          "id": "p06",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Que horas tenho que chegar no local da prova?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              9
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              14
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 5,
+              "pontuacao": 0.6139
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 15,
+              "pontuacao": 0.6072
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 14,
+              "pontuacao": 0.5692
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.5545
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.5421
+            }
+          ]
+        },
+        {
+          "id": "p07",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Quantas questões cai na prova e de quais matérias?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              17
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.5638
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 18,
+              "posicao": 18,
+              "pontuacao": 0.5548
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 6,
+              "pontuacao": 0.5499
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 7,
+              "pontuacao": 0.5408
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 48,
+              "pagina_fim": 49,
+              "posicao": 42,
+              "pontuacao": 0.5054
+            }
+          ]
+        },
+        {
+          "id": "p08",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Posso usar calculadora ou deixar o celular ligado durante o exame?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              16
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 6,
+              "pontuacao": 0.6598
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.6343
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 18,
+              "posicao": 18,
+              "pontuacao": 0.5261
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 5,
+              "pontuacao": 0.5194
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 15,
+              "pontuacao": 0.5191
+            }
+          ]
+        },
+        {
+          "id": "p09",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Roubaram minha carteira com o RG, ainda consigo fazer a prova?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              15
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 15,
+              "pagina_fim": 16,
+              "posicao": 16,
+              "pontuacao": 0.6293
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.5785
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 21,
+              "pagina_fim": 22,
+              "posicao": 23,
+              "pontuacao": 0.5507
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.5386
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 8,
+              "pontuacao": 0.5307
+            }
+          ]
+        },
+        {
+          "id": "p10",
+          "categoria": "nota",
+          "tipo": "direta",
+          "pergunta": "Estudei o ensino médio todo em escola estadual, ganho algum ponto a mais?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              11
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              7
+            ]
+          ],
+          "posicao_primeiro_acerto": 5,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 8,
+              "pontuacao": 0.6505
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.5831
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 22,
+              "pagina_fim": 23,
+              "posicao": 24,
+              "pontuacao": 0.5753
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 52,
+              "pagina_fim": 53,
+              "posicao": 46,
+              "pontuacao": 0.5422
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 7,
+              "pontuacao": 0.529
+            }
+          ]
+        },
+        {
+          "id": "p11",
+          "categoria": "isencao",
+          "tipo": "direta",
+          "pergunta": "Minha família ganha pouco, tem como não pagar a inscrição?",
+          "esperados": [
+            [
+              "portaria-5284-2026-isencao.pdf",
+              1
+            ],
+            [
+              "portaria-5284-2026-isencao.pdf",
+              2
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.6087
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 3,
+              "pagina_fim": 5,
+              "posicao": 3,
+              "pontuacao": 0.6077
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 8,
+              "pontuacao": 0.593
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.5659
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.5499
+            }
+          ]
+        },
+        {
+          "id": "p12",
+          "categoria": "isencao",
+          "tipo": "direta",
+          "pergunta": "Em que período dava para pedir a isenção da taxa?",
+          "esperados": [
+            [
+              "portaria-5284-2026-isencao.pdf",
+              2
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.586
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.5787
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.5421
+            },
+            {
+              "documento": "portaria-5284-2026-retificacao.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.5288
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.5248
+            }
+          ]
+        },
+        {
+          "id": "p13",
+          "categoria": "pcd",
+          "tipo": "direta",
+          "pergunta": "Tenho TDAH, posso concorrer às vagas reservadas para pessoas com deficiência?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              8
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              12
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 11,
+              "pontuacao": 0.6692
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 12,
+              "pontuacao": 0.6544
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 13,
+              "pontuacao": 0.6277
+            },
+            {
+              "documento": "portaria-5542-2026-pcd-atendimento.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.6019
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 7,
+              "pagina_fim": 9,
+              "posicao": 4,
+              "pontuacao": 0.5981
+            }
+          ]
+        },
+        {
+          "id": "p14",
+          "categoria": "pcd",
+          "tipo": "conflito",
+          "pergunta": "Até quando eu podia pedir tempo extra na prova por causa de uma deficiência?",
+          "esperados": [
+            [
+              "portaria-5542-2026-pcd-atendimento.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              8
+            ]
+          ],
+          "posicao_primeiro_acerto": 3,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 12,
+              "pontuacao": 0.6709
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 14,
+              "pontuacao": 0.6517
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 7,
+              "pagina_fim": 9,
+              "posicao": 4,
+              "pontuacao": 0.621
+            },
+            {
+              "documento": "portaria-5542-2026-pcd-atendimento.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.6201
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 13,
+              "pontuacao": 0.6133
+            }
+          ]
+        },
+        {
+          "id": "p15",
+          "categoria": "matricula",
+          "tipo": "direta",
+          "pergunta": "O que eu preciso mandar para fazer a matrícula se for aprovado?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              13
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              21
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 23,
+              "pagina_fim": 24,
+              "posicao": 25,
+              "pontuacao": 0.6891
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.671
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 21,
+              "pagina_fim": 22,
+              "posicao": 22,
+              "pontuacao": 0.6646
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 9,
+              "pontuacao": 0.6399
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 24,
+              "pagina_fim": 25,
+              "posicao": 26,
+              "pontuacao": 0.6375
+            }
+          ]
+        },
+        {
+          "id": "p16",
+          "categoria": "resultado",
+          "tipo": "direta",
+          "pergunta": "Quando sai a lista dos aprovados?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              6
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              19
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 19,
+              "pagina_fim": 20,
+              "posicao": 20,
+              "pontuacao": 0.6002
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 14,
+              "pontuacao": 0.5831
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 17,
+              "pagina_fim": 19,
+              "posicao": 19,
+              "pontuacao": 0.582
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 2,
+              "pagina_fim": 4,
+              "posicao": 2,
+              "pontuacao": 0.5768
+            },
+            {
+              "documento": "portaria-5542-2026-pcd-atendimento.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 2,
+              "pontuacao": 0.5748
+            }
+          ]
+        },
+        {
+          "id": "p17",
+          "categoria": "cursos",
+          "tipo": "direta",
+          "pergunta": "E se o curso que eu escolhi não abrir turma, perco a vaga?",
+          "esperados": [
+            [
+              "portaria-5304-2026-normas.pdf",
+              7
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              5
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              12
+            ]
+          ],
+          "posicao_primeiro_acerto": null,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 27,
+              "pagina_fim": 28,
+              "posicao": 29,
+              "pontuacao": 0.5608
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 9,
+              "pagina_fim": 10,
+              "posicao": 10,
+              "pontuacao": 0.5599
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 9,
+              "pontuacao": 0.5349
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 11,
+              "pontuacao": 0.5327
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 19,
+              "pagina_fim": 20,
+              "posicao": 20,
+              "pontuacao": 0.5327
+            }
+          ]
+        },
+        {
+          "id": "p18",
+          "categoria": "taxa",
+          "tipo": "multipla",
+          "pergunta": "Consegui a redução da taxa. Quanto vou pagar e até que dia?",
+          "esperados": [
+            [
+              "portaria-5579-2026-prorrogacao-taxa.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              5
+            ]
+          ],
+          "posicao_primeiro_acerto": 3,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.6244
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.6037
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.5983
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 3,
+              "pagina_fim": 5,
+              "posicao": 3,
+              "pontuacao": 0.5922
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 7,
+              "pagina_fim": 9,
+              "posicao": 4,
+              "pontuacao": 0.5823
+            }
+          ]
+        }
+      ],
+      "perguntas_sem_resposta": [
+        {
+          "id": "p19",
+          "categoria": "fora_do_escopo",
+          "tipo": "sem_resposta",
+          "pergunta": "Qual foi a nota de corte de DSM na Fatec Indaiatuba no último vestibular?",
+          "melhor_trecho": {
+            "documento": "portaria-5304-2026-normas.pdf",
+            "pagina": 52,
+            "pagina_fim": 53,
+            "posicao": 46,
+            "pontuacao": 0.5429
+          }
+        },
+        {
+          "id": "p20",
+          "categoria": "fora_do_escopo",
+          "tipo": "sem_resposta",
+          "pergunta": "A Fatec Indaiatuba tem estacionamento para os alunos?",
+          "melhor_trecho": {
+            "documento": "portaria-5304-2026-normas.pdf",
+            "pagina": 54,
+            "pagina_fim": 55,
+            "posicao": 48,
+            "pontuacao": 0.5581
+          }
+        }
+      ]
+    },
+    {
+      "modelo": "multilingual-e5-large",
+      "nome_hf": "intfloat/multilingual-e5-large",
+      "dimensao": 1024,
+      "limite_tokens": 512,
+      "tokens_por_trecho": {
+        "min": 144,
+        "mediana": 627.0,
+        "max": 839
+      },
+      "trechos_cortados": 80,
+      "trechos_total": 86,
+      "percentual_cortados": 93.0,
+      "tempo_carga_s": 6.8,
+      "tempo_indexacao_s": 370.4,
+      "tempo_medio_pergunta_ms": 291,
+      "recall_at_5": 0.8333,
+      "mrr_at_5": 0.5574,
+      "por_grupo": {
+        "categoria": {
+          "cursos": {
+            "n": 1,
+            "recall": 0.0,
+            "mrr": 0.0
+          },
+          "inscricao": {
+            "n": 3,
+            "recall": 0.6667,
+            "mrr": 0.5
+          },
+          "isencao": {
+            "n": 2,
+            "recall": 1.0,
+            "mrr": 0.5
+          },
+          "matricula": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "nota": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 0.2
+          },
+          "pcd": {
+            "n": 2,
+            "recall": 1.0,
+            "mrr": 0.6667
+          },
+          "prova": {
+            "n": 4,
+            "recall": 1.0,
+            "mrr": 0.625
+          },
+          "resultado": {
+            "n": 1,
+            "recall": 1.0,
+            "mrr": 0.5
+          },
+          "taxa": {
+            "n": 3,
+            "recall": 0.6667,
+            "mrr": 0.6667
+          }
+        },
+        "tipo": {
+          "conflito": {
+            "n": 3,
+            "recall": 1.0,
+            "mrr": 0.6111
+          },
+          "direta": {
+            "n": 14,
+            "recall": 0.8571,
+            "mrr": 0.5857
+          },
+          "multipla": {
+            "n": 1,
+            "recall": 0.0,
+            "mrr": 0.0
+          }
+        }
+      },
+      "pontuacao_top1_com_resposta_media": 0.8442,
+      "perguntas": [
+        {
+          "id": "p01",
+          "categoria": "taxa",
+          "tipo": "conflito",
+          "pergunta": "Até quando posso pagar a taxa de inscrição?",
+          "esperados": [
+            [
+              "portaria-5579-2026-prorrogacao-taxa.pdf",
+              1
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5579-2026-prorrogacao-taxa.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.8448
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.8425
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.835
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.833
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.832
+            }
+          ]
+        },
+        {
+          "id": "p02",
+          "categoria": "taxa",
+          "tipo": "direta",
+          "pergunta": "Quanto custa para se inscrever no vestibular?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              9
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.8436
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.8373
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8336
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.8325
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.8313
+            }
+          ]
+        },
+        {
+          "id": "p03",
+          "categoria": "inscricao",
+          "tipo": "conflito",
+          "pergunta": "Ainda dá tempo de me inscrever? Qual foi o último dia?",
+          "esperados": [
+            [
+              "portaria-5541-2026-prorrogacao-inscricoes.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              6
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8336
+            },
+            {
+              "documento": "portaria-5541-2026-prorrogacao-inscricoes.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.8331
+            },
+            {
+              "documento": "portaria-5579-2026-prorrogacao-taxa.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.8285
+            },
+            {
+              "documento": "portaria-5284-2026-retificacao.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.827
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.822
+            }
+          ]
+        },
+        {
+          "id": "p04",
+          "categoria": "inscricao",
+          "tipo": "direta",
+          "pergunta": "Consigo tentar mais de um curso no mesmo vestibular?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              4
+            ]
+          ],
+          "posicao_primeiro_acerto": null,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.8379
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8364
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 27,
+              "pagina_fim": 28,
+              "posicao": 29,
+              "pontuacao": 0.8344
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 4,
+              "pagina_fim": 5,
+              "posicao": 1,
+              "pontuacao": 0.8333
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 9,
+              "pontuacao": 0.8313
+            }
+          ]
+        },
+        {
+          "id": "p05",
+          "categoria": "inscricao",
+          "tipo": "direta",
+          "pergunta": "Fiz o Enem, ele ajuda na minha nota? Vale de qual ano?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              5
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              52
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 3,
+              "pontuacao": 0.8303
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8285
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 52,
+              "pagina_fim": 53,
+              "posicao": 46,
+              "pontuacao": 0.8258
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 8,
+              "pontuacao": 0.8231
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 51,
+              "pagina_fim": 52,
+              "posicao": 45,
+              "pontuacao": 0.8228
+            }
+          ]
+        },
+        {
+          "id": "p06",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Que horas tenho que chegar no local da prova?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              9
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              14
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8502
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 15,
+              "pontuacao": 0.8392
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.8378
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.8357
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 5,
+              "pontuacao": 0.8355
+            }
+          ]
+        },
+        {
+          "id": "p07",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Quantas questões cai na prova e de quais matérias?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              17
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8544
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 6,
+              "pontuacao": 0.8337
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 48,
+              "pagina_fim": 49,
+              "posicao": 42,
+              "pontuacao": 0.832
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 18,
+              "posicao": 18,
+              "pontuacao": 0.8293
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 51,
+              "pagina_fim": 52,
+              "posicao": 45,
+              "pontuacao": 0.8239
+            }
+          ]
+        },
+        {
+          "id": "p08",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Posso usar calculadora ou deixar o celular ligado durante o exame?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              16
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8386
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.8373
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 6,
+              "pontuacao": 0.8373
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 22,
+              "pagina_fim": 23,
+              "posicao": 24,
+              "pontuacao": 0.8271
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.8261
+            }
+          ]
+        },
+        {
+          "id": "p09",
+          "categoria": "prova",
+          "tipo": "direta",
+          "pergunta": "Roubaram minha carteira com o RG, ainda consigo fazer a prova?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              10
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              15
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 15,
+              "pagina_fim": 16,
+              "posicao": 16,
+              "pontuacao": 0.8561
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8421
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 16,
+              "pagina_fim": 17,
+              "posicao": 17,
+              "pontuacao": 0.8384
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.8348
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 5,
+              "pontuacao": 0.8332
+            }
+          ]
+        },
+        {
+          "id": "p10",
+          "categoria": "nota",
+          "tipo": "direta",
+          "pergunta": "Estudei o ensino médio todo em escola estadual, ganho algum ponto a mais?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              11
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              7
+            ]
+          ],
+          "posicao_primeiro_acerto": 5,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 8,
+              "pontuacao": 0.853
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 22,
+              "pagina_fim": 23,
+              "posicao": 24,
+              "pontuacao": 0.8402
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8333
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.8319
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 7,
+              "pagina_fim": 8,
+              "posicao": 7,
+              "pontuacao": 0.8297
+            }
+          ]
+        },
+        {
+          "id": "p11",
+          "categoria": "isencao",
+          "tipo": "direta",
+          "pergunta": "Minha família ganha pouco, tem como não pagar a inscrição?",
+          "esperados": [
+            [
+              "portaria-5284-2026-isencao.pdf",
+              1
+            ],
+            [
+              "portaria-5284-2026-isencao.pdf",
+              2
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 3,
+              "pagina_fim": 5,
+              "posicao": 3,
+              "pontuacao": 0.853
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.8463
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 8,
+              "pagina_fim": 10,
+              "posicao": 8,
+              "pontuacao": 0.8449
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 7,
+              "pagina_fim": 8,
+              "posicao": 7,
+              "pontuacao": 0.8327
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 1,
+              "pagina_fim": 2,
+              "posicao": 0,
+              "pontuacao": 0.8323
+            }
+          ]
+        },
+        {
+          "id": "p12",
+          "categoria": "isencao",
+          "tipo": "direta",
+          "pergunta": "Em que período dava para pedir a isenção da taxa?",
+          "esperados": [
+            [
+              "portaria-5284-2026-isencao.pdf",
+              2
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.8286
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 2,
+              "pagina_fim": 3,
+              "posicao": 1,
+              "pontuacao": 0.8252
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.8203
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 4,
+              "pagina_fim": 6,
+              "posicao": 4,
+              "pontuacao": 0.8194
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 7,
+              "pagina_fim": 8,
+              "posicao": 7,
+              "pontuacao": 0.8129
+            }
+          ]
+        },
+        {
+          "id": "p13",
+          "categoria": "pcd",
+          "tipo": "direta",
+          "pergunta": "Tenho TDAH, posso concorrer às vagas reservadas para pessoas com deficiência?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              8
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              12
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 12,
+              "pontuacao": 0.872
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 11,
+              "pontuacao": 0.8617
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 7,
+              "pagina_fim": 9,
+              "posicao": 4,
+              "pontuacao": 0.856
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 13,
+              "pontuacao": 0.847
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 14,
+              "pontuacao": 0.8369
+            }
+          ]
+        },
+        {
+          "id": "p14",
+          "categoria": "pcd",
+          "tipo": "conflito",
+          "pergunta": "Até quando eu podia pedir tempo extra na prova por causa de uma deficiência?",
+          "esperados": [
+            [
+              "portaria-5542-2026-pcd-atendimento.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              8
+            ]
+          ],
+          "posicao_primeiro_acerto": 3,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 11,
+              "pagina_fim": 12,
+              "posicao": 12,
+              "pontuacao": 0.8631
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 14,
+              "pontuacao": 0.8522
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 7,
+              "pagina_fim": 9,
+              "posicao": 4,
+              "pontuacao": 0.8484
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 13,
+              "pontuacao": 0.8455
+            },
+            {
+              "documento": "portaria-5542-2026-pcd-atendimento.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.8419
+            }
+          ]
+        },
+        {
+          "id": "p15",
+          "categoria": "matricula",
+          "tipo": "direta",
+          "pergunta": "O que eu preciso mandar para fazer a matrícula se for aprovado?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              13
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              21
+            ]
+          ],
+          "posicao_primeiro_acerto": 1,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 12,
+              "pagina_fim": 13,
+              "posicao": 8,
+              "pontuacao": 0.8442
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 21,
+              "pagina_fim": 22,
+              "posicao": 23,
+              "pontuacao": 0.8435
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 22,
+              "pagina_fim": 23,
+              "posicao": 24,
+              "pontuacao": 0.843
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.8426
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 14,
+              "pagina_fim": 15,
+              "posicao": 10,
+              "pontuacao": 0.8407
+            }
+          ]
+        },
+        {
+          "id": "p16",
+          "categoria": "resultado",
+          "tipo": "direta",
+          "pergunta": "Quando sai a lista dos aprovados?",
+          "esperados": [
+            [
+              "manual-candidato-2027-1.pdf",
+              6
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              19
+            ]
+          ],
+          "posicao_primeiro_acerto": 2,
+          "top_k": [
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 2,
+              "pagina_fim": 4,
+              "posicao": 2,
+              "pontuacao": 0.8319
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 17,
+              "pagina_fim": 19,
+              "posicao": 19,
+              "pontuacao": 0.8227
+            },
+            {
+              "documento": "portaria-5542-2026-pcd-atendimento.pdf",
+              "pagina": 1,
+              "pagina_fim": 2,
+              "posicao": 1,
+              "pontuacao": 0.8227
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 19,
+              "pagina_fim": 20,
+              "posicao": 20,
+              "pontuacao": 0.8219
+            },
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 5,
+              "pagina_fim": 7,
+              "posicao": 2,
+              "pontuacao": 0.8205
+            }
+          ]
+        },
+        {
+          "id": "p17",
+          "categoria": "cursos",
+          "tipo": "direta",
+          "pergunta": "E se o curso que eu escolhi não abrir turma, perco a vaga?",
+          "esperados": [
+            [
+              "portaria-5304-2026-normas.pdf",
+              7
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              5
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              12
+            ]
+          ],
+          "posicao_primeiro_acerto": null,
+          "top_k": [
+            {
+              "documento": "manual-candidato-2027-1.pdf",
+              "pagina": 13,
+              "pagina_fim": 14,
+              "posicao": 9,
+              "pontuacao": 0.8377
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 10,
+              "pagina_fim": 11,
+              "posicao": 11,
+              "pontuacao": 0.8358
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 24,
+              "pagina_fim": 25,
+              "posicao": 26,
+              "pontuacao": 0.8335
+            },
+            {
+              "documento": "portaria-5304-2026-normas.pdf",
+              "pagina": 8,
+              "pagina_fim": 9,
+              "posicao": 9,
+              "pontuacao": 0.8303
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 7,
+              "pagina_fim": 8,
+              "posicao": 7,
+              "pontuacao": 0.8289
+            }
+          ]
+        },
+        {
+          "id": "p18",
+          "categoria": "taxa",
+          "tipo": "multipla",
+          "pergunta": "Consegui a redução da taxa. Quanto vou pagar e até que dia?",
+          "esperados": [
+            [
+              "portaria-5579-2026-prorrogacao-taxa.pdf",
+              1
+            ],
+            [
+              "manual-candidato-2027-1.pdf",
+              7
+            ],
+            [
+              "portaria-5304-2026-normas.pdf",
+              5
+            ]
+          ],
+          "posicao_primeiro_acerto": null,
+          "top_k": [
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 4,
+              "pagina_fim": 6,
+              "posicao": 4,
+              "pontuacao": 0.8229
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 3,
+              "pagina_fim": 5,
+              "posicao": 3,
+              "pontuacao": 0.8148
+            },
+            {
+              "documento": "portaria-5284-2026-retificacao.pdf",
+              "pagina": 1,
+              "pagina_fim": 1,
+              "posicao": 0,
+              "pontuacao": 0.8146
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 6,
+              "pagina_fim": 7,
+              "posicao": 6,
+              "pontuacao": 0.8142
+            },
+            {
+              "documento": "portaria-5284-2026-isencao.pdf",
+              "pagina": 5,
+              "pagina_fim": 6,
+              "posicao": 5,
+              "pontuacao": 0.808
+            }
+          ]
+        }
+      ],
+      "perguntas_sem_resposta": [
+        {
+          "id": "p19",
+          "categoria": "fora_do_escopo",
+          "tipo": "sem_resposta",
+          "pergunta": "Qual foi a nota de corte de DSM na Fatec Indaiatuba no último vestibular?",
+          "melhor_trecho": {
+            "documento": "portaria-5284-2026-isencao.pdf",
+            "pagina": 11,
+            "pagina_fim": 12,
+            "posicao": 10,
+            "pontuacao": 0.8352
+          }
+        },
+        {
+          "id": "p20",
+          "categoria": "fora_do_escopo",
+          "tipo": "sem_resposta",
+          "pergunta": "A Fatec Indaiatuba tem estacionamento para os alunos?",
+          "melhor_trecho": {
+            "documento": "portaria-5284-2026-isencao.pdf",
+            "pagina": 11,
+            "pagina_fim": 12,
+            "posicao": 10,
+            "pontuacao": 0.837
+          }
+        }
+      ]
+    }
+  ],
+  "avisos": [
+    "bge-m3: nenhum trecho passa do limite de 8192 tokens (trechos de 400 palavras são lidos inteiros).",
+    "ATENÇÃO — multilingual-e5-large: com trechos de 400 palavras, o modelo corta 80 de 86 trechos (93%): o limite é 512 tokens e o final desses trechos é ignorado."
+  ]
+}

@@ -31,14 +31,19 @@ mas nunca à custa do entendimento.
 - Trabalhe em passos pequenos: um módulo ou função por vez.
 - Depois de cada mudança, explique em português simples o que foi feito e por quê.
 - Prefira código simples e legível a soluções "espertas". Comente o que não for óbvio.
-- `src/recuperacao.py` e o prompt de `src/geracao.py` são escritos pelo bolsista:
-  não os escreva sem pedido explícito; ajude explicando e revisando.
+- O prompt de `src/geracao.py` é escrito pelo bolsista: não o escreva sem pedido explícito;
+  ajude explicando e revisando.
+- `src/recuperacao.py` é escrito pelo Claude Code com explicação: antes de cada parte, dizer
+  em poucas linhas o que ela faz e por quê; no fim, mostrar a consulta SQL de cada busca,
+  comentada.
 - Não introduza bibliotecas ou tecnologias fora da stack abaixo sem perguntar.
 - Não faça alterações destrutivas (apagar dados, recriar o banco) sem pedir. Para Git,
-  valem as regras da seção "Regras de Git": você só orienta, o bolsista executa.
+  valem as regras da seção "Regras de Git": você só faz commits com as mensagens
+  validadas pelo bolsista; o resto ele executa.
 - Não afirme que algo funciona sem ter executado e mostrado o resultado.
-- Ao final de cada etapa, sugira 3 a 4 linhas para o diário de desenvolvimento
-  (`docs/diario.md`): o que foi feito, como funciona, o que deu errado.
+- Ao concluir cada passo, atualize o `docs/diario.md` com a data, o que foi feito, as
+  decisões tomadas e o motivo de cada uma, os números obtidos e as pendências. Não
+  registre o que não foi executado.
 
 ## Stack decidida (não alterar sem aprovação)
 
@@ -69,9 +74,10 @@ PIBICT_RAG/              (raiz do repositório)
 ├── src/
 │   ├── ingestao.py      PDF → trechos com documento, página e posição (por coleção)
 │   ├── embeddings.py    gerar_embeddings(): única porta de entrada para o modelo de embedding
+│   ├── banco.py         conexão como rag_app; define o cliente (app.cliente_id) em cada transação
 │   ├── indexacao.py     trechos → embeddings → pgvector; registra a ingestão
 │   ├── assistentes.py   lê assistentes/<slug>.yaml, valida e grava na tabela assistentes
-│   ├── recuperacao.py   pergunta → top-5 trechos, densa e híbrida (escrito pelo bolsista)
+│   ├── recuperacao.py   pergunta → top-5 trechos, densa e híbrida (Claude Code, com explicação)
 │   ├── geracao.py       pergunta + trechos → resposta com fontes; modo sem recuperação (Cenário A)
 │   ├── logs.py          registro anonimizado das interações, com tokens e custo
 │   └── api.py           FastAPI, orquestra tudo
@@ -127,12 +133,13 @@ trechos      (id, documento_id, cliente_id, colecao_id, pagina, pagina_fim, posi
               metadados JSONB, embedding vector, texto_busca tsvector)
 assistentes  (id, cliente_id, slug, config JSONB)
 assistente_colecoes (assistente_id, colecao_id, cliente_id)
-sessoes      (id, assistente_id, criada_em)
-interacoes   (id, sessao_id, cliente_id, pergunta (mascarada), resposta, fontes, tempos,
-              tokens_entrada, tokens_saida, custo_estimado, encontrou, util, categoria,
-              teste)
+sessoes      (id, assistente_id, cliente_id, criada_em)
+interacoes   (id, sessao_id, cliente_id, criada_em, pergunta (mascarada), resposta, fontes,
+              tempo_recuperacao_ms, tempo_geracao_ms, tempo_total_ms, tokens_entrada,
+              tokens_saida, custo_estimado, encontrou, util, categoria, teste,
+              pontuacoes_busca, modelo, versao_prompt)
 ingestoes    (id, colecao_id, cliente_id, inicio, fim, status, progresso, avisos JSONB,
-              documentos, trechos, tempo, custo_estimado)
+              documentos, trechos, tempo_s, custo_estimado)
 ```
 
 - Um assistente pode usar várias coleções (ex.: `vestibular-2027-1`, que muda a cada
@@ -193,9 +200,9 @@ conferidos. O custo é gravado em R$, já convertido, no momento da interação.
 
 ## Campos de log (a validar com o projeto da Jasmine)
 
-Os logs ficam na tabela `interacoes` (ver "Modelo de dados"). Além dos campos de lá,
-continuam previstos: `data_hora`, `pontuacoes_busca`, `tempo_recuperacao_ms`,
-`tempo_geracao_ms`, `modelo`, `versao_prompt`. `categoria` é preenchida na análise;
+Os logs ficam na tabela `interacoes` (ver "Modelo de dados"), que já inclui
+`pontuacoes_busca`, os tempos separados, `modelo` e `versao_prompt`; a data e hora é
+`criada_em`. `categoria` é preenchida na análise;
 `util` vem do 👍/👎 (opcional).
 
 ## Contrato da API
@@ -317,19 +324,22 @@ Regras:
 
 Cada etapa só termina quando seu critério de pronto foi verificado e mostrado.
 
-## Regras de Git (o bolsista executa tudo manualmente)
+## Regras de Git (commits com mensagens validadas; o resto, o bolsista executa)
 
-**Você nunca executa comandos Git que alteram o repositório ou o GitHub.** O bolsista faz
-cada um deles à mão. Seu papel é orientar: dizer o que fazer, o comando exato, por que e
-o que conferir antes.
+**Você só executa `git add` e `git commit`, e só depois de o bolsista validar as mensagens.**
+Todos os outros comandos que alteram o repositório ou o GitHub, o bolsista faz à mão. Seu
+papel é orientar: dizer o que fazer, o comando exato, por que e o que conferir antes.
 
 - **Pode executar** (só leitura): `git status`, `git diff`, `git log`, `git branch`
   (listar), `git remote -v`, `git show`.
-- **Não executa nunca, nem com aprovação**: `git add`, `git commit` (inclusive `--amend`),
-  `git checkout -b` / `git switch -c`, `git branch -d`, `git merge`, `git rebase`,
-  `git reset`, `git stash`, `git tag`, `git push`, `git pull`, nem qualquer ação no
-  GitHub (PR, configurações, deploy).
-- Quando for hora de um commit, um push ou um merge, **pare** e entregue ao bolsista:
+- **Pode executar depois de o bolsista validar as mensagens**: `git add` (arquivos
+  nomeados, nunca `git add .` ou `-A`) e `git commit`. Antes, mostre a lista de commits
+  (arquivos e mensagem de cada um) e espere a validação. Mensagem sem linha de coautoria
+  (`Co-Authored-By`) e sem se colocar como colaborador. Depois, mostre `git log --oneline`.
+- **Não executa nunca, nem com aprovação**: `git commit --amend`, `git checkout -b` /
+  `git switch -c`, `git branch -d`, `git merge`, `git rebase`, `git reset`, `git stash`,
+  `git tag`, `git push`, `git pull`, nem qualquer ação no GitHub (PR, configurações, deploy).
+- Quando for hora de um push ou um merge, **pare** e entregue ao bolsista:
   1. o que será registrado (resumo do `git status` e do `git diff`);
   2. os comandos exatos, em um bloco pronto para copiar;
   3. o que conferir antes de rodar (ex.: `.env` fora da lista);
@@ -385,4 +395,4 @@ Regras:
 Explicações durante a sessão também devem ser curtas (até ~5 linhas) e em linguagem
 simples. Dê mais detalhes só quando o bolsista pedir.
 
-As linhas do diário de desenvolvimento são sugeridas à parte, só ao fim de cada etapa.
+O diário (`docs/diario.md`) é atualizado ao concluir cada passo (ver "Modo de trabalho").

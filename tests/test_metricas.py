@@ -11,6 +11,7 @@ import pytest
 from avaliacao.metricas import (
     eh_acerto,
     lugares_esperados,
+    metricas_por_grupo,
     mrr,
     posicao_do_primeiro_acerto,
     recall_at_k,
@@ -24,17 +25,21 @@ def trecho(documento, pagina, pagina_fim=None):
 
 # ---------------------------------------------------------------- lugares esperados
 
-def test_lugares_esperados_sem_alternativas():
-    pergunta = {"documento_esperado": "a.pdf", "pagina_esperada": 3}
+def test_lugares_esperados_um_lugar():
+    pergunta = {"esperados": [{"documento": "a.pdf", "pagina": 3}]}
     assert lugares_esperados(pergunta) == [("a.pdf", 3)]
 
 
-def test_lugares_esperados_com_alternativas():
-    pergunta = {
-        "documento_esperado": "a.pdf", "pagina_esperada": 3,
-        "alternativas": [{"documento": "b.pdf", "pagina": 7}],
-    }
+def test_lugares_esperados_varios_lugares_ignora_campos_extras():
+    pergunta = {"esperados": [
+        {"documento": "a.pdf", "pagina": 3},
+        {"documento": "b.pdf", "pagina": 7, "conferir": True},
+    ]}
     assert lugares_esperados(pergunta) == [("a.pdf", 3), ("b.pdf", 7)]
+
+
+def test_lugares_esperados_lista_vazia():
+    assert lugares_esperados({"esperados": []}) == []
 
 
 # ---------------------------------------------------------------- acerto
@@ -95,6 +100,15 @@ def test_tudo_certo_em_primeiro():
 def test_nenhum_acerto():
     assert recall_at_k([None, None]) == 0.0
     assert mrr([None, None]) == 0.0
+
+
+def test_metricas_por_grupo_calculadas_a_mao():
+    perguntas = [{"tipo": "direta"}, {"tipo": "conflito"}, {"tipo": "direta"}, {"tipo": "conflito"}]
+    posicoes = [1, None, 2, 1]
+    grupos = metricas_por_grupo(perguntas, posicoes, "tipo")
+    assert list(grupos) == ["conflito", "direta"]  # ordem alfabética
+    assert grupos["direta"] == {"n": 2, "recall": 1.0, "mrr": pytest.approx((1 + 1 / 2) / 2)}
+    assert grupos["conflito"] == {"n": 2, "recall": 0.5, "mrr": 0.5}
 
 
 def test_lista_vazia_da_erro():

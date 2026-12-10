@@ -1,0 +1,156 @@
+- id: p01
+  categoria: taxa
+  tipo: conflito
+  pergunta: Até quando posso pagar a taxa de inscrição?
+  esperados:
+    - {documento: portaria-5579-2026-prorrogacao-taxa.pdf, pagina: 1}
+
+- id: p02
+  categoria: taxa
+  tipo: direta
+  pergunta: Quanto custa para se inscrever no vestibular?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 7}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 9}
+
+- id: p03
+  categoria: inscricao
+  tipo: conflito
+  pergunta: Ainda dá tempo de me inscrever? Qual foi o último dia?
+  esperados:
+    - {documento: portaria-5541-2026-prorrogacao-inscricoes.pdf, pagina: 1}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 6}
+
+- id: p04
+  categoria: inscricao
+  tipo: direta
+  pergunta: Consigo tentar mais de um curso no mesmo vestibular?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 7}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 4}
+
+- id: p05
+  categoria: inscricao
+  tipo: direta
+  pergunta: Fiz o Enem, ele ajuda na minha nota? Vale de qual ano?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 7}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 5}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 52}
+
+- id: p06
+  categoria: prova
+  tipo: direta
+  pergunta: Que horas tenho que chegar no local da prova?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 9}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 14}
+
+- id: p07
+  categoria: prova
+  tipo: direta
+  pergunta: Quantas questões cai na prova e de quais matérias?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 10}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 17}
+
+- id: p08
+  categoria: prova
+  tipo: direta
+  pergunta: Posso usar calculadora ou deixar o celular ligado durante o exame?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 10}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 16}
+
+- id: p09
+  categoria: prova
+  tipo: direta
+  pergunta: Roubaram minha carteira com o RG, ainda consigo fazer a prova?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 10}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 15}
+
+- id: p10
+  categoria: nota
+  tipo: direta
+  pergunta: Estudei o ensino médio todo em escola estadual, ganho algum ponto a mais?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 11}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 7}
+
+- id: p11
+  categoria: isencao
+  tipo: direta
+  pergunta: Minha família ganha pouco, tem como não pagar a inscrição?
+  esperados:
+    - {documento: portaria-5284-2026-isencao.pdf, pagina: 1}
+    - {documento: portaria-5284-2026-isencao.pdf, pagina: 2}
+
+- id: p12
+  categoria: isencao
+  tipo: direta
+  pergunta: Em que período dava para pedir a isenção da taxa?
+  esperados:
+    - {documento: portaria-5284-2026-isencao.pdf, pagina: 2}
+
+- id: p13
+  categoria: pcd
+  tipo: direta
+  pergunta: Tenho TDAH, posso concorrer às vagas reservadas para pessoas com deficiência?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 8}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 12}
+
+- id: p14
+  categoria: pcd
+  tipo: conflito
+  pergunta: Até quando eu podia pedir tempo extra na prova por causa de uma deficiência?
+  esperados:
+    - {documento: portaria-5542-2026-pcd-atendimento.pdf, pagina: 1}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 8}
+
+- id: p15
+  categoria: matricula
+  tipo: direta
+  pergunta: O que eu preciso mandar para fazer a matrícula se for aprovado?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 13}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 21}
+
+- id: p16
+  categoria: resultado
+  tipo: direta
+  pergunta: Quando sai a lista dos aprovados?
+  esperados:
+    - {documento: manual-candidato-2027-1.pdf, pagina: 6}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 19}
+
+- id: p17
+  categoria: cursos
+  tipo: direta
+  pergunta: E se o curso que eu escolhi não abrir turma, perco a vaga?
+  esperados:
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 7}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 5}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 12}
+
+- id: p18
+  categoria: taxa
+  tipo: multipla
+  pergunta: Consegui a redução da taxa. Quanto vou pagar e até que dia?
+  esperados:
+    - {documento: portaria-5579-2026-prorrogacao-taxa.pdf, pagina: 1}
+    - {documento: manual-candidato-2027-1.pdf, pagina: 7}
+    - {documento: portaria-5304-2026-normas.pdf, pagina: 5}
+
+- id: p19
+  categoria: fora_do_escopo
+  tipo: sem_resposta
+  pergunta: Qual foi a nota de corte de DSM na Fatec Indaiatuba no último vestibular?
+  esperados: []
+
+- id: p20
+  categoria: fora_do_escopo
+  tipo: sem_resposta
+  pergunta: A Fatec Indaiatuba tem estacionamento para os alunos?
+  esperados: []
