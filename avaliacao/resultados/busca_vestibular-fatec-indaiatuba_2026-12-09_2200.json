@@ -1,0 +1,600 @@
+{
+  "data_hora": "2026-12-09T22:00:02",
+  "assistente": "vestibular-fatec-indaiatuba",
+  "candidatos": 20,
+  "k_rrf": 60,
+  "k": 5,
+  "perguntas_com_resposta": 18,
+  "perguntas_sem_resposta": 2,
+  "resultados": [
+    {
+      "configuracao": "densa",
+      "modo": "densa",
+      "operador": "ou",
+      "recall_at_5": 0.8889,
+      "mrr_at_5": 0.6148,
+      "por_tipo": {
+        "conflito": {
+          "n": 3,
+          "recall": 0.6666666666666666,
+          "mrr": 0.4444444444444444
+        },
+        "direta": {
+          "n": 14,
+          "recall": 0.9285714285714286,
+          "mrr": 0.6714285714285715
+        },
+        "multipla": {
+          "n": 1,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333
+        }
+      },
+      "tempo_medio_ms": 2132,
+      "perguntas": [
+        {
+          "id": "p01",
+          "tipo": "conflito",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 7,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p02",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p03",
+          "tipo": "conflito",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p04",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p05",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p06",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p07",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p08",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p09",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p10",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p11",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        },
+        {
+          "id": "p12",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        },
+        {
+          "id": "p13",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p14",
+          "tipo": "conflito",
+          "posicao_top5": 3,
+          "posicao_na_lista_fundida": 3,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p15",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p16",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p17",
+          "tipo": "direta",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 7,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p18",
+          "tipo": "multipla",
+          "posicao_top5": 3,
+          "posicao_na_lista_fundida": 3,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        }
+      ]
+    },
+    {
+      "configuracao": "hibrida-e",
+      "modo": "hibrida",
+      "operador": "e",
+      "recall_at_5": 0.8889,
+      "mrr_at_5": 0.6148,
+      "por_tipo": {
+        "conflito": {
+          "n": 3,
+          "recall": 0.6666666666666666,
+          "mrr": 0.4444444444444444
+        },
+        "direta": {
+          "n": 14,
+          "recall": 0.9285714285714286,
+          "mrr": 0.6714285714285715
+        },
+        "multipla": {
+          "n": 1,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333
+        }
+      },
+      "tempo_medio_ms": 2379,
+      "perguntas": [
+        {
+          "id": "p01",
+          "tipo": "conflito",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 7,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p02",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p03",
+          "tipo": "conflito",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p04",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p05",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p06",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 21,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p07",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p08",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p09",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p10",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p11",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        },
+        {
+          "id": "p12",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        },
+        {
+          "id": "p13",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p14",
+          "tipo": "conflito",
+          "posicao_top5": 3,
+          "posicao_na_lista_fundida": 3,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p15",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p16",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p17",
+          "tipo": "direta",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 7,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p18",
+          "tipo": "multipla",
+          "posicao_top5": 3,
+          "posicao_na_lista_fundida": 3,
+          "tamanho_da_lista_fundida": 20,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        }
+      ]
+    },
+    {
+      "configuracao": "hibrida-ou",
+      "modo": "hibrida",
+      "operador": "ou",
+      "recall_at_5": 0.7778,
+      "mrr_at_5": 0.4991,
+      "por_tipo": {
+        "conflito": {
+          "n": 3,
+          "recall": 0.3333333333333333,
+          "mrr": 0.08333333333333333
+        },
+        "direta": {
+          "n": 14,
+          "recall": 0.8571428571428571,
+          "mrr": 0.588095238095238
+        },
+        "multipla": {
+          "n": 1,
+          "recall": 1.0,
+          "mrr": 0.5
+        }
+      },
+      "tempo_medio_ms": 2460,
+      "perguntas": [
+        {
+          "id": "p01",
+          "tipo": "conflito",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 10,
+          "tamanho_da_lista_fundida": 24,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p02",
+          "tipo": "direta",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 8,
+          "tamanho_da_lista_fundida": 31,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p03",
+          "tipo": "conflito",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 7,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p04",
+          "tipo": "direta",
+          "posicao_top5": 3,
+          "posicao_na_lista_fundida": 3,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p05",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 33,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p06",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p07",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 26,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p08",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p09",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 29,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p10",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p11",
+          "tipo": "direta",
+          "posicao_top5": 5,
+          "posicao_na_lista_fundida": 5,
+          "tamanho_da_lista_fundida": 25,
+          "top1": "manual-candidato-2027-1.pdf"
+        },
+        {
+          "id": "p12",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 25,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        },
+        {
+          "id": "p13",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 28,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p14",
+          "tipo": "conflito",
+          "posicao_top5": 4,
+          "posicao_na_lista_fundida": 4,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p15",
+          "tipo": "direta",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 27,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p16",
+          "tipo": "direta",
+          "posicao_top5": 1,
+          "posicao_na_lista_fundida": 1,
+          "tamanho_da_lista_fundida": 30,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p17",
+          "tipo": "direta",
+          "posicao_top5": null,
+          "posicao_na_lista_fundida": 6,
+          "tamanho_da_lista_fundida": 28,
+          "top1": "portaria-5304-2026-normas.pdf"
+        },
+        {
+          "id": "p18",
+          "tipo": "multipla",
+          "posicao_top5": 2,
+          "posicao_na_lista_fundida": 2,
+          "tamanho_da_lista_fundida": 24,
+          "top1": "portaria-5284-2026-isencao.pdf"
+        }
+      ]
+    }
+  ],
+  "conflitos": [
+    {
+      "id": "p01",
+      "pergunta": "Até quando posso pagar a taxa de inscrição?",
+      "esperados": [
+        [
+          "portaria-5579-2026-prorrogacao-taxa.pdf",
+          1
+        ]
+      ],
+      "densa_completa": {
+        "posicao": 7,
+        "de": 86
+      },
+      "palavras_ou_completa": {
+        "posicao": 15,
+        "de": 42
+      },
+      "palavras_e_completa": {
+        "posicao": null,
+        "de": 1
+      }
+    },
+    {
+      "id": "p03",
+      "pergunta": "Ainda dá tempo de me inscrever? Qual foi o último dia?",
+      "esperados": [
+        [
+          "portaria-5541-2026-prorrogacao-inscricoes.pdf",
+          1
+        ],
+        [
+          "manual-candidato-2027-1.pdf",
+          6
+        ]
+      ],
+      "densa_completa": {
+        "posicao": 1,
+        "de": 86
+      },
+      "palavras_ou_completa": {
+        "posicao": 20,
+        "de": 48
+      },
+      "palavras_e_completa": {
+        "posicao": null,
+        "de": 0
+      }
+    },
+    {
+      "id": "p14",
+      "pergunta": "Até quando eu podia pedir tempo extra na prova por causa de uma deficiência?",
+      "esperados": [
+        [
+          "portaria-5542-2026-pcd-atendimento.pdf",
+          1
+        ],
+        [
+          "manual-candidato-2027-1.pdf",
+          8
+        ]
+      ],
+      "densa_completa": {
+        "posicao": 3,
+        "de": 86
+      },
+      "palavras_ou_completa": {
+        "posicao": 4,
+        "de": 58
+      },
+      "palavras_e_completa": {
+        "posicao": null,
+        "de": 0
+      }
+    }
+  ]
+}
