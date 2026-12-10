@@ -38,7 +38,8 @@ mas nunca à custa do entendimento.
   comentada.
 - Não introduza bibliotecas ou tecnologias fora da stack abaixo sem perguntar.
 - Não faça alterações destrutivas (apagar dados, recriar o banco) sem pedir. Para Git,
-  valem as regras da seção "Regras de Git": você só orienta, o bolsista executa.
+  valem as regras da seção "Regras de Git": você só faz commits com as mensagens
+  validadas pelo bolsista; o resto ele executa.
 - Não afirme que algo funciona sem ter executado e mostrado o resultado.
 - Ao concluir cada passo, atualize o `docs/diario.md` com a data, o que foi feito, as
   decisões tomadas e o motivo de cada uma, os números obtidos e as pendências. Não
@@ -323,19 +324,22 @@ Regras:
 
 Cada etapa só termina quando seu critério de pronto foi verificado e mostrado.
 
-## Regras de Git (o bolsista executa tudo manualmente)
+## Regras de Git (commits com mensagens validadas; o resto, o bolsista executa)
 
-**Você nunca executa comandos Git que alteram o repositório ou o GitHub.** O bolsista faz
-cada um deles à mão. Seu papel é orientar: dizer o que fazer, o comando exato, por que e
-o que conferir antes.
+**Você só executa `git add` e `git commit`, e só depois de o bolsista validar as mensagens.**
+Todos os outros comandos que alteram o repositório ou o GitHub, o bolsista faz à mão. Seu
+papel é orientar: dizer o que fazer, o comando exato, por que e o que conferir antes.
 
 - **Pode executar** (só leitura): `git status`, `git diff`, `git log`, `git branch`
   (listar), `git remote -v`, `git show`.
-- **Não executa nunca, nem com aprovação**: `git add`, `git commit` (inclusive `--amend`),
-  `git checkout -b` / `git switch -c`, `git branch -d`, `git merge`, `git rebase`,
-  `git reset`, `git stash`, `git tag`, `git push`, `git pull`, nem qualquer ação no
-  GitHub (PR, configurações, deploy).
-- Quando for hora de um commit, um push ou um merge, **pare** e entregue ao bolsista:
+- **Pode executar depois de o bolsista validar as mensagens**: `git add` (arquivos
+  nomeados, nunca `git add .` ou `-A`) e `git commit`. Antes, mostre a lista de commits
+  (arquivos e mensagem de cada um) e espere a validação. Mensagem sem linha de coautoria
+  (`Co-Authored-By`) e sem se colocar como colaborador. Depois, mostre `git log --oneline`.
+- **Não executa nunca, nem com aprovação**: `git commit --amend`, `git checkout -b` /
+  `git switch -c`, `git branch -d`, `git merge`, `git rebase`, `git reset`, `git stash`,
+  `git tag`, `git push`, `git pull`, nem qualquer ação no GitHub (PR, configurações, deploy).
+- Quando for hora de um push ou um merge, **pare** e entregue ao bolsista:
   1. o que será registrado (resumo do `git status` e do `git diff`);
   2. os comandos exatos, em um bloco pronto para copiar;
   3. o que conferir antes de rodar (ex.: `.env` fora da lista);
